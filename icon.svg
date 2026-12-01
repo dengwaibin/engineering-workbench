@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Engineering workbench">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1f4e79"/>
+  <path d="M12 19.5l6 6L31 10" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="14" y="36" width="9" height="14" rx="2" fill="#9dc3e6"/>
+  <rect x="27.5" y="26" width="9" height="24" rx="2" fill="#ffffff"/>
+  <rect x="41" y="31" width="9" height="19" rx="2" fill="#f2b23e"/>
+  <rect x="13" y="53" width="38" height="3" rx="1.5" fill="#ffffff" opacity="0.5"/>
+</svg>

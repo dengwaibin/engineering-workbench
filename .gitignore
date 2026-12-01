@@ -1,0 +1,24 @@
+# 运行时备份（client.js.bak-* / .bak_pre* / lib/*.bak-* / python/*.bak-*）
+*.bak
+*.bak-*
+*.bak_*
+*~
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地知识库与运行产物（个人数据，不上传）
+.dsh/
+_进化/
+nightly-reports/
+
+# 临时探针脚本
+_p9.cjs
+_probe_*.mjs
+
+# 系统 / 编辑器
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

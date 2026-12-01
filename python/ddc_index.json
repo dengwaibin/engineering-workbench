@@ -1,0 +1,1173 @@
+{
+ "total": 231,
+ "by_domain": {
+  "BIM 与模型": 29,
+  "数据分析": 42,
+  "安全与质量": 10,
+  "造价与算量": 62,
+  "工程资料与文档": 24,
+  "CAD 与图纸": 5,
+  "物资与设备": 16,
+  "机电与能耗": 6,
+  "财务与商务": 12,
+  "进度计划": 10,
+  "现场与智慧工地": 15
+ },
+ "skills": [
+  {
+   "id": "ddc-4d-simulation",
+   "domain": "BIM 与模型",
+   "title": "Create 4D construction simulations by linking BIM elements to project schedules."
+  },
+  {
+   "id": "ddc-5000-projects-analysis",
+   "domain": "数据分析",
+   "title": "Analyze 5000+ IFC and Revit projects at scale for patterns, benchmarks, and insi"
+  },
+  {
+   "id": "ddc-ai-act-compliance",
+   "domain": "安全与质量",
+   "title": "Check construction AI systems against the EU AI Act (Regulation 2024/1689): clas"
+  },
+  {
+   "id": "ddc-ai-agent-orchestration",
+   "domain": "造价与算量",
+   "title": "Orchestrate multiple AI agents for construction workflows: estimator, scheduler,"
+  },
+  {
+   "id": "ddc-airflow-dag",
+   "domain": "数据分析",
+   "title": "Create Apache Airflow DAGs for construction data pipelines. Orchestrate ETL, val"
+  },
+  {
+   "id": "ddc-as-built-documentation",
+   "domain": "工程资料与文档",
+   "title": "Manage as-built documentation for project closeout. Track drawing markups, coord"
+  },
+  {
+   "id": "ddc-as-built-tracker",
+   "domain": "工程资料与文档",
+   "title": "Track as-built documentation and record drawings. Monitor submission status, man"
+  },
+  {
+   "id": "ddc-auto-estimate-generator",
+   "domain": "造价与算量",
+   "title": "Automatically generate estimates from QTO data. Apply pricing rules to BIM quant"
+  },
+  {
+   "id": "ddc-batch-cad-converter",
+   "domain": "CAD 与图纸",
+   "title": "Batch convert multiple CAD/BIM files (Revit, IFC, DWG, DGN) with progress tracki"
+  },
+  {
+   "id": "ddc-bid-analysis-comparator",
+   "domain": "造价与算量",
+   "title": "Compare and analyze contractor bids. Score proposals, identify scope gaps, and r"
+  },
+  {
+   "id": "ddc-big-data-analysis",
+   "domain": "数据分析",
+   "title": "Analyze large-scale construction datasets. Process thousands of projects for pat"
+  },
+  {
+   "id": "ddc-bim-clash-detection",
+   "domain": "BIM 与模型",
+   "title": "Detect and analyze geometric clashes in BIM models. Identify MEP, structural, an"
+  },
+  {
+   "id": "ddc-bim-classification-ai",
+   "domain": "BIM 与模型",
+   "title": "Classify BIM elements using AI and standard classification systems. Map elements"
+  },
+  {
+   "id": "ddc-bim-consistency-checker",
+   "domain": "BIM 与模型",
+   "title": "Check BIM model consistency: naming conventions, parameter completeness, spatial"
+  },
+  {
+   "id": "ddc-bim-cost-estimation-cwicr",
+   "domain": "造价与算量",
+   "title": "Automated cost estimation from BIM models using DDC CWICR database (8 national b"
+  },
+  {
+   "id": "ddc-bim-qto",
+   "domain": "造价与算量",
+   "title": "Extract quantities from BIM/CAD data for cost estimation. Group by type, level, "
+  },
+  {
+   "id": "ddc-bim-to-schedule-4d",
+   "domain": "BIM 与模型",
+   "title": "Link BIM elements to schedule activities for 4D simulation. Visualize constructi"
+  },
+  {
+   "id": "ddc-bim-validation-pipeline",
+   "domain": "BIM 与模型",
+   "title": "Build automated BIM validation pipelines for IFC/Revit data. Continuous validati"
+  },
+  {
+   "id": "ddc-bim-validation-report",
+   "domain": "BIM 与模型",
+   "title": "Generate comprehensive BIM model validation reports. Check data quality, complet"
+  },
+  {
+   "id": "ddc-bim-visual-programming-automation",
+   "domain": "BIM 与模型",
+   "title": "Automate BIM workflows using visual programming and Python. Create parametric sc"
+  },
+  {
+   "id": "ddc-budget-variance-analyzer",
+   "domain": "造价与算量",
+   "title": "Analyze budget vs actual cost variances. Identify overruns, forecast final costs"
+  },
+  {
+   "id": "ddc-cad-to-data",
+   "domain": "CAD 与图纸",
+   "title": "Convert CAD/BIM files to structured data. Extract element data from Revit, IFC, "
+  },
+  {
+   "id": "ddc-capacity-planning",
+   "domain": "物资与设备",
+   "title": "Plan organizational capacity for construction projects. Forecast resource needs,"
+  },
+  {
+   "id": "ddc-carbon-calculator",
+   "domain": "机电与能耗",
+   "title": "Calculate embodied carbon in construction materials. Track CO2 emissions, compar"
+  },
+  {
+   "id": "ddc-cash-flow-forecaster",
+   "domain": "财务与商务",
+   "title": "Forecast project cash flow based on schedule and cost data. Generate S-curves an"
+  },
+  {
+   "id": "ddc-cashflow-forecaster",
+   "domain": "财务与商务",
+   "title": "Forecast construction project cash flow. Project income and expenses, identify f"
+  },
+  {
+   "id": "ddc-change-order-analysis",
+   "domain": "财务与商务",
+   "title": "Analyze and predict construction change orders using ML. Classify change order t"
+  },
+  {
+   "id": "ddc-change-order-manager",
+   "domain": "财务与商务",
+   "title": "Manage construction change orders from request to approval. Track costs, schedul"
+  },
+  {
+   "id": "ddc-change-order-processor",
+   "domain": "财务与商务",
+   "title": "Process and manage construction change orders. Track costs, approvals, and impac"
+  },
+  {
+   "id": "ddc-claims-documentation",
+   "domain": "工程资料与文档",
+   "title": "Document construction claims for disputes and recovery. Compile evidence, calcul"
+  },
+  {
+   "id": "ddc-clash-detection-analysis",
+   "domain": "BIM 与模型",
+   "title": "Detect and analyze geometric clashes between BIM elements. Identify hard clashes"
+  },
+  {
+   "id": "ddc-clash-resolution-analyzer",
+   "domain": "BIM 与模型",
+   "title": "Analyze BIM clash detection results and suggest resolutions. Prioritize clashes,"
+  },
+  {
+   "id": "ddc-co2-carbon-footprint",
+   "domain": "机电与能耗",
+   "title": "Calculate CO2 emissions and carbon footprint from BIM model data. Analyze embodi"
+  },
+  {
+   "id": "ddc-co2-estimation",
+   "domain": "造价与算量",
+   "title": "Calculate carbon footprint of construction projects. Estimate CO2 emissions from"
+  },
+  {
+   "id": "ddc-compliance-tracker",
+   "domain": "工程资料与文档",
+   "title": "Track regulatory compliance for construction projects. Monitor permits, certific"
+  },
+  {
+   "id": "ddc-continuous-learning",
+   "domain": "造价与算量",
+   "title": "Automatically extract patterns, best practices, and reusable knowledge from cons"
+  },
+  {
+   "id": "ddc-contract-clause-analyzer",
+   "domain": "工程资料与文档",
+   "title": "Analyze construction contract clauses. Identify risks, obligations, and key term"
+  },
+  {
+   "id": "ddc-contract-clause-extractor",
+   "domain": "工程资料与文档",
+   "title": "Extract and analyze key clauses from construction contracts. Identify payment te"
+  },
+  {
+   "id": "ddc-contractor-matching-ai",
+   "domain": "造价与算量",
+   "title": "AI-powered contractor matching and selection for construction projects. Analyze "
+  },
+  {
+   "id": "ddc-cost-estimation-resource",
+   "domain": "造价与算量",
+   "title": "Calculate construction costs using resource-based method. Estimate project costs"
+  },
+  {
+   "id": "ddc-cost-prediction",
+   "domain": "造价与算量",
+   "title": "Predict construction project costs using Machine Learning. Use Linear Regression"
+  },
+  {
+   "id": "ddc-critical-path-analyzer",
+   "domain": "进度计划",
+   "title": "Analyze project critical path from schedule data. Identify critical activities, "
+  },
+  {
+   "id": "ddc-csv-handler",
+   "domain": "数据分析",
+   "title": "Handle CSV files from construction software exports. Auto-detect delimiters, enc"
+  },
+  {
+   "id": "ddc-cwicr-assembly-builder",
+   "domain": "造价与算量",
+   "title": "Build cost assemblies from CWICR work items. Combine multiple items into reusabl"
+  },
+  {
+   "id": "ddc-cwicr-bid-analyzer",
+   "domain": "造价与算量",
+   "title": "Analyze contractor bids against CWICR benchmarks. Identify pricing anomalies, co"
+  },
+  {
+   "id": "ddc-cwicr-change-order",
+   "domain": "造价与算量",
+   "title": "Process construction change orders using CWICR data. Calculate cost impact, comp"
+  },
+  {
+   "id": "ddc-cwicr-comparison-tool",
+   "domain": "造价与算量",
+   "title": "Compare cost estimates across projects, versions, and scenarios. Identify varian"
+  },
+  {
+   "id": "ddc-cwicr-cost-calculator",
+   "domain": "造价与算量",
+   "title": "Calculate construction costs using DDC CWICR resource-based methodology. Break d"
+  },
+  {
+   "id": "ddc-cwicr-crew-optimizer",
+   "domain": "造价与算量",
+   "title": "Optimize crew composition using CWICR labor norms. Balance productivity, cost, a"
+  },
+  {
+   "id": "ddc-cwicr-data-loader",
+   "domain": "造价与算量",
+   "title": "Load and parse DDC CWICR construction cost database from multiple formats: Parqu"
+  },
+  {
+   "id": "ddc-cwicr-data-validator",
+   "domain": "造价与算量",
+   "title": "Validate CWICR data quality and estimate inputs. Check for errors, inconsistenci"
+  },
+  {
+   "id": "ddc-cwicr-equipment-planner",
+   "domain": "造价与算量",
+   "title": "Plan equipment requirements using CWICR norms. Calculate equipment hours, schedu"
+  },
+  {
+   "id": "ddc-cwicr-escalation",
+   "domain": "造价与算量",
+   "title": "Apply price escalation to CWICR estimates over time. Calculate inflation adjustm"
+  },
+  {
+   "id": "ddc-cwicr-historical-cost",
+   "domain": "造价与算量",
+   "title": "Track and analyze historical cost data using CWICR. Compare actual vs estimated "
+  },
+  {
+   "id": "ddc-cwicr-labor-scheduler",
+   "domain": "造价与算量",
+   "title": "Schedule labor crews based on CWICR norms and project timeline. Calculate crew s"
+  },
+  {
+   "id": "ddc-cwicr-location-factor",
+   "domain": "造价与算量",
+   "title": "Apply geographic location factors to CWICR estimates. Adjust costs for regional "
+  },
+  {
+   "id": "ddc-cwicr-material-procurement",
+   "domain": "造价与算量",
+   "title": "Generate material procurement lists from CWICR data. Calculate quantities with w"
+  },
+  {
+   "id": "ddc-cwicr-material-substitution",
+   "domain": "造价与算量",
+   "title": "Find substitute materials using CWICR data. Identify equivalent alternatives bas"
+  },
+  {
+   "id": "ddc-cwicr-multilingual",
+   "domain": "造价与算量",
+   "title": "Work with CWICR database across 26 languages. Cross-language matching, translati"
+  },
+  {
+   "id": "ddc-cwicr-overhead-markup",
+   "domain": "造价与算量",
+   "title": "Apply overhead, profit, and markup to CWICR estimates. Calculate indirect costs,"
+  },
+  {
+   "id": "ddc-cwicr-productivity-tracker",
+   "domain": "造价与算量",
+   "title": "Track actual vs planned productivity using CWICR norms. Calculate productivity r"
+  },
+  {
+   "id": "ddc-cwicr-quantity-matcher",
+   "domain": "造价与算量",
+   "title": "Match BIM quantities to CWICR work items. Map element categories to cost codes, "
+  },
+  {
+   "id": "ddc-cwicr-rate-updater",
+   "domain": "造价与算量",
+   "title": "Update CWICR resource rates with current market prices. Integrate external price"
+  },
+  {
+   "id": "ddc-cwicr-report-generator",
+   "domain": "造价与算量",
+   "title": "Generate professional cost estimation reports from CWICR calculations. HTML, PDF"
+  },
+  {
+   "id": "ddc-cwicr-resource-analyzer",
+   "domain": "造价与算量",
+   "title": "Analyze construction resources (labor, materials, equipment) from DDC CWICR data"
+  },
+  {
+   "id": "ddc-cwicr-risk-calculator",
+   "domain": "造价与算量",
+   "title": "Calculate risk-adjusted cost estimates using CWICR data. Apply contingencies, Mo"
+  },
+  {
+   "id": "ddc-cwicr-schedule-integrator",
+   "domain": "造价与算量",
+   "title": "Integrate CWICR cost data with project schedules. Link work items to schedule ac"
+  },
+  {
+   "id": "ddc-cwicr-subcontractor",
+   "domain": "造价与算量",
+   "title": "Analyze and compare subcontractor bids against CWICR benchmarks. Evaluate pricin"
+  },
+  {
+   "id": "ddc-cwicr-takeoff-helper",
+   "domain": "造价与算量",
+   "title": "Assist with quantity takeoff using CWICR data. Calculate quantities from dimensi"
+  },
+  {
+   "id": "ddc-cwicr-unit-converter",
+   "domain": "造价与算量",
+   "title": "Convert between construction measurement units. Handle metric/imperial conversio"
+  },
+  {
+   "id": "ddc-cwicr-value-engineering",
+   "domain": "造价与算量",
+   "title": "Perform value engineering analysis using CWICR data. Identify cost-saving altern"
+  },
+  {
+   "id": "ddc-cwicr-waste-calculator",
+   "domain": "造价与算量",
+   "title": "Calculate material waste factors and losses using CWICR norms. Apply waste perce"
+  },
+  {
+   "id": "ddc-cwicr-work-breakdown",
+   "domain": "造价与算量",
+   "title": "Break down CWICR work items into component resources. Decompose aggregate items,"
+  },
+  {
+   "id": "ddc-daily-progress-report",
+   "domain": "现场与智慧工地",
+   "title": "Generate automated daily progress reports from site data. Track work completed, "
+  },
+  {
+   "id": "ddc-daily-report-generator",
+   "domain": "工程资料与文档",
+   "title": "Automatically generate daily construction reports from field data, worker inputs"
+  },
+  {
+   "id": "ddc-data-anomaly-detector",
+   "domain": "数据分析",
+   "title": "Detect anomalies and outliers in construction data: unusual costs, schedule vari"
+  },
+  {
+   "id": "ddc-data-evolution-analysis",
+   "domain": "BIM 与模型",
+   "title": "Analyze data evolution patterns in construction organizations. Assess digital ma"
+  },
+  {
+   "id": "ddc-data-lineage-tracker",
+   "domain": "工程资料与文档",
+   "title": "Track data origin, transformations, and flow through construction systems. Essen"
+  },
+  {
+   "id": "ddc-data-model-designer",
+   "domain": "数据分析",
+   "title": "Design data models for construction projects. Create entity-relationship diagram"
+  },
+  {
+   "id": "ddc-data-profiler",
+   "domain": "数据分析",
+   "title": "Profile construction data to understand characteristics, distributions, quality "
+  },
+  {
+   "id": "ddc-data-quality-check",
+   "domain": "安全与质量",
+   "title": "Assess construction data quality using completeness, accuracy, consistency, time"
+  },
+  {
+   "id": "ddc-data-silo-detection",
+   "domain": "造价与算量",
+   "title": "Detect and map data silos in construction organizations. Identify disconnected d"
+  },
+  {
+   "id": "ddc-data-source-audit",
+   "domain": "数据分析",
+   "title": "Comprehensive audit of all construction data sources and systems. Map data flows"
+  },
+  {
+   "id": "ddc-data-type-classifier",
+   "domain": "数据分析",
+   "title": "Classify construction data by type (structured, unstructured, semi-structured). "
+  },
+  {
+   "id": "ddc-data-visualization",
+   "domain": "数据分析",
+   "title": "Create visualizations for construction data. Generate charts, graphs, heatmaps, "
+  },
+  {
+   "id": "ddc-decision-support",
+   "domain": "数据分析",
+   "title": "Provide data-driven decision support for construction. Analyze multiple factors "
+  },
+  {
+   "id": "ddc-defect-detection-ai",
+   "domain": "安全与质量",
+   "title": "AI-powered construction defect detection using computer vision. Identify cracks,"
+  },
+  {
+   "id": "ddc-delay-analysis",
+   "domain": "进度计划",
+   "title": "Analyze construction schedule delays for claims and recovery. Perform time impac"
+  },
+  {
+   "id": "ddc-df-merger",
+   "domain": "数据分析",
+   "title": "Merge pandas DataFrames from multiple construction sources. Handle different sch"
+  },
+  {
+   "id": "ddc-dgn-to-excel",
+   "domain": "CAD 与图纸",
+   "title": "Convert DGN files (v7-v8) to Excel databases. Extract elements, levels, and prop"
+  },
+  {
+   "id": "ddc-digital-maturity-assessment",
+   "domain": "数据分析",
+   "title": "Assess organization's digital transformation readiness. Evaluate data culture, t"
+  },
+  {
+   "id": "ddc-digital-twin-sync",
+   "domain": "现场与智慧工地",
+   "title": "Synchronize construction digital twins with real-time data. Connect BIM models w"
+  },
+  {
+   "id": "ddc-document-classification-nlp",
+   "domain": "工程资料与文档",
+   "title": "Automatically classify and extract information from construction documents using"
+  },
+  {
+   "id": "ddc-docx-construction",
+   "domain": "工程资料与文档",
+   "title": "Word document generation for construction: contracts, proposals, reports, specif"
+  },
+  {
+   "id": "ddc-drawing-analyzer",
+   "domain": "CAD 与图纸",
+   "title": "Analyze construction drawings to extract dimensions, annotations, symbols, and m"
+  },
+  {
+   "id": "ddc-drone-site-survey",
+   "domain": "现场与智慧工地",
+   "title": "Process drone survey data for construction sites. Generate orthomosaics, DEMs, p"
+  },
+  {
+   "id": "ddc-duration-prediction",
+   "domain": "进度计划",
+   "title": "Predict project duration using k-NN and regression. Estimate timeline based on s"
+  },
+  {
+   "id": "ddc-dwg-to-excel",
+   "domain": "CAD 与图纸",
+   "title": "Convert AutoCAD DWG files (1983-2026) to Excel databases using DwgExporter CLI. "
+  },
+  {
+   "id": "ddc-email-construction",
+   "domain": "工程资料与文档",
+   "title": "Email generation for construction workflows: RFI responses, submittal transmitta"
+  },
+  {
+   "id": "ddc-embodied-carbon-esg",
+   "domain": "机电与能耗",
+   "title": "Estimate embodied carbon and produce ESG/climate reporting for construction: LCA"
+  },
+  {
+   "id": "ddc-energy-simulation",
+   "domain": "机电与能耗",
+   "title": "Building energy simulation and analysis for construction. Calculate heating/cool"
+  },
+  {
+   "id": "ddc-enterprise-risk-aggregator",
+   "domain": "财务与商务",
+   "title": "Aggregate and analyze risks across construction project portfolio. Identify corr"
+  },
+  {
+   "id": "ddc-environmental-monitoring",
+   "domain": "机电与能耗",
+   "title": "Monitor environmental conditions on construction sites. Track air quality, noise"
+  },
+  {
+   "id": "ddc-equipment-fleet-manager",
+   "domain": "物资与设备",
+   "title": "Manage construction equipment fleet. Track utilization, maintenance, and assignm"
+  },
+  {
+   "id": "ddc-equipment-telematics",
+   "domain": "物资与设备",
+   "title": "Integrate and analyze telematics data from heavy construction equipment. Track l"
+  },
+  {
+   "id": "ddc-erp-data-extractor",
+   "domain": "财务与商务",
+   "title": "Extract and analyze data from construction ERP systems. Pull project data for an"
+  },
+  {
+   "id": "ddc-erp-integration-analysis",
+   "domain": "财务与商务",
+   "title": "Analyze ERP system integration for construction data flows. Map and optimize dat"
+  },
+  {
+   "id": "ddc-estimate-builder",
+   "domain": "造价与算量",
+   "title": "Build construction project estimates. Generate detailed cost breakdowns with lab"
+  },
+  {
+   "id": "ddc-etl-pipeline",
+   "domain": "数据分析",
+   "title": "Build automated ETL (Extract-Transform-Load) pipelines for construction data. Pr"
+  },
+  {
+   "id": "ddc-excel-to-bim",
+   "domain": "BIM 与模型",
+   "title": "Push Excel data back to BIM models. Update parameters, properties, and attribute"
+  },
+  {
+   "id": "ddc-excel-to-rvt",
+   "domain": "BIM 与模型",
+   "title": "Import Excel data into RVT projects. Update element parameters, create schedules"
+  },
+  {
+   "id": "ddc-few-shot-examples",
+   "domain": "数据分析",
+   "title": "Curated few-shot examples for construction AI tasks: classification, extraction,"
+  },
+  {
+   "id": "ddc-gantt-chart",
+   "domain": "进度计划",
+   "title": "Generate Gantt charts for construction scheduling. Create visual project timelin"
+  },
+  {
+   "id": "ddc-generative-ai-design",
+   "domain": "BIM 与模型",
+   "title": "Generative design for construction: text-to-BIM concepts, option generation, and"
+  },
+  {
+   "id": "ddc-historical-cost-analyzer",
+   "domain": "造价与算量",
+   "title": "Analyze historical construction costs for benchmarking, trend analysis, and esti"
+  },
+  {
+   "id": "ddc-historical-data-manager",
+   "domain": "数据分析",
+   "title": "Extract, clean, and organize legacy construction data from archives. Migrate his"
+  },
+  {
+   "id": "ddc-ids-checker",
+   "domain": "BIM 与模型",
+   "title": "Check BIM data against IDS (Information Delivery Specification). Validate model "
+  },
+  {
+   "id": "ddc-ifc-data-extraction",
+   "domain": "BIM 与模型",
+   "title": "Extract structured data from IFC (Industry Foundation Classes) files using IfcOp"
+  },
+  {
+   "id": "ddc-ifc-qto-extraction",
+   "domain": "造价与算量",
+   "title": "Extract quantities from IFC/Revit models for quantity takeoff. Uses DDC converte"
+  },
+  {
+   "id": "ddc-ifc-to-excel",
+   "domain": "BIM 与模型",
+   "title": "Convert IFC files (2x3, 4x1, 4x3) to Excel databases using IfcExporter CLI. Extr"
+  },
+  {
+   "id": "ddc-image-to-data",
+   "domain": "现场与智慧工地",
+   "title": "Extract data from construction images using AI Vision. Analyze site photos, scan"
+  },
+  {
+   "id": "ddc-incident-reporting",
+   "domain": "安全与质量",
+   "title": "Construction safety incident reporting and analysis. Capture incidents, conduct "
+  },
+  {
+   "id": "ddc-input-validation",
+   "domain": "BIM 与模型",
+   "title": "Validate construction data inputs before processing: cost estimates, schedules, "
+  },
+  {
+   "id": "ddc-interoperability-analyzer",
+   "domain": "数据分析",
+   "title": "Analyze data interoperability issues in construction projects. Identify format i"
+  },
+  {
+   "id": "ddc-json-parser",
+   "domain": "数据分析",
+   "title": "Parse and validate JSON data from construction APIs, IoT sensors, and BIM export"
+  },
+  {
+   "id": "ddc-kpi-dashboard",
+   "domain": "数据分析",
+   "title": "Build KPI dashboards for construction projects. Track CPI, SPI, quality, safety "
+  },
+  {
+   "id": "ddc-labor-allocation",
+   "domain": "物资与设备",
+   "title": "Allocate and track labor resources across project activities. Balance workload, "
+  },
+  {
+   "id": "ddc-labor-productivity-analytics",
+   "domain": "物资与设备",
+   "title": "Analyze construction labor productivity using data analytics. Track worker perfo"
+  },
+  {
+   "id": "ddc-labor-productivity-analyzer",
+   "domain": "物资与设备",
+   "title": "Analyze labor productivity by trade, activity, and location. Track efficiency an"
+  },
+  {
+   "id": "ddc-labor-rate",
+   "domain": "造价与算量",
+   "title": "Calculate construction labor rates with overhead, benefits, and productivity fac"
+  },
+  {
+   "id": "ddc-lien-waiver-tracker",
+   "domain": "财务与商务",
+   "title": "Track and manage construction lien waivers. Monitor conditional and unconditiona"
+  },
+  {
+   "id": "ddc-lifecycle-carbon-calculator",
+   "domain": "机电与能耗",
+   "title": "Calculate embodied carbon and lifecycle emissions for construction materials and"
+  },
+  {
+   "id": "ddc-llm-data-automation",
+   "domain": "数据分析",
+   "title": "Automate construction data processing using LLM (ChatGPT, Claude, LLaMA). Genera"
+  },
+  {
+   "id": "ddc-llm-document-extraction",
+   "domain": "工程资料与文档",
+   "title": "Extract structured data from construction documents using LLMs. Process RFIs, su"
+  },
+  {
+   "id": "ddc-look-ahead-scheduler",
+   "domain": "进度计划",
+   "title": "Generate rolling look-ahead schedules for construction. Create 2-week, 3-week, o"
+  },
+  {
+   "id": "ddc-material-delivery-tracker",
+   "domain": "物资与设备",
+   "title": "Track material deliveries, manage inventory, and coordinate logistics. Monitor d"
+  },
+  {
+   "id": "ddc-material-passports-circular",
+   "domain": "物资与设备",
+   "title": "Material passports and circular construction: generate per-element material inve"
+  },
+  {
+   "id": "ddc-material-procurement-tracker",
+   "domain": "物资与设备",
+   "title": "Track material procurement from requisition to delivery. Monitor lead times, ven"
+  },
+  {
+   "id": "ddc-material-tracker",
+   "domain": "物资与设备",
+   "title": "Track material orders, deliveries, and inventory on construction sites. Monitor "
+  },
+  {
+   "id": "ddc-material-tracking-iot",
+   "domain": "物资与设备",
+   "title": "IoT-based material tracking for construction sites. Monitor material delivery, s"
+  },
+  {
+   "id": "ddc-meeting-minutes-generator",
+   "domain": "工程资料与文档",
+   "title": "Generate structured construction meeting minutes. Track action items, decisions,"
+  },
+  {
+   "id": "ddc-ml-model-builder",
+   "domain": "数据分析",
+   "title": "Build ML models for construction predictions. Train and evaluate custom models f"
+  },
+  {
+   "id": "ddc-ml-model-retrainer",
+   "domain": "数据分析",
+   "title": "Automated pipeline for retraining ML models with new construction data. Monitor "
+  },
+  {
+   "id": "ddc-multi-agent-estimation",
+   "domain": "造价与算量",
+   "title": "Build multi-agent AI systems for construction estimation. Use CrewAI/LangGraph t"
+  },
+  {
+   "id": "ddc-n8n-cost-estimation",
+   "domain": "造价与算量",
+   "title": "Build n8n pipeline for automated cost estimation from Revit/IFC using DDC CWICR "
+  },
+  {
+   "id": "ddc-n8n-daily-report",
+   "domain": "数据分析",
+   "title": "Automate daily construction report generation using n8n workflow automation."
+  },
+  {
+   "id": "ddc-n8n-photo-report",
+   "domain": "现场与智慧工地",
+   "title": "Automate construction photo report generation using n8n with AI-powered image an"
+  },
+  {
+   "id": "ddc-n8n-project-management",
+   "domain": "数据分析",
+   "title": "Build a complete project management system with Telegram bot, task distribution,"
+  },
+  {
+   "id": "ddc-n8n-pto-pipeline",
+   "domain": "数据分析",
+   "title": "Create n8n workflow for daily task assignment from PTO engineer to foreman via T"
+  },
+  {
+   "id": "ddc-n8n-workflow-automation",
+   "domain": "数据分析",
+   "title": "Build no-code/low-code automation workflows for construction using n8n. Automate"
+  },
+  {
+   "id": "ddc-nobim-image-generator",
+   "domain": "BIM 与模型",
+   "title": "Generate images and visualizations from Revit/IFC files without BIM software. Py"
+  },
+  {
+   "id": "ddc-oce-bim-takeoff",
+   "domain": "造价与算量",
+   "title": "CAD/BIM takeoff in OpenConstructionERP: upload Revit/IFC/DWG/DGN models, browse "
+  },
+  {
+   "id": "ddc-oce-cost-browser",
+   "domain": "造价与算量",
+   "title": "Browse and search the OpenConstructionERP cost database: classification tree, SQ"
+  },
+  {
+   "id": "ddc-oce-estimate-boq",
+   "domain": "造价与算量",
+   "title": "Create bills of quantities and estimates in OpenConstructionERP: search cost ite"
+  },
+  {
+   "id": "ddc-oce-field-ops",
+   "domain": "BIM 与模型",
+   "title": "Field operations in OpenConstructionERP: punch list, daily diary, HSE observatio"
+  },
+  {
+   "id": "ddc-oce-geo-coordination",
+   "domain": "BIM 与模型",
+   "title": "Portfolio mapping and model coordination in OpenConstructionERP: the 3D geo hub "
+  },
+  {
+   "id": "ddc-oce-load-cost-bases",
+   "domain": "造价与算量",
+   "title": "Load national and market cost bases into OpenConstructionERP: the 8 national bas"
+  },
+  {
+   "id": "ddc-oce-mcp-integration",
+   "domain": "BIM 与模型",
+   "title": "Connect OpenConstructionERP to AI coding assistants via MCP (Model Context Proto"
+  },
+  {
+   "id": "ddc-oce-platform-overview",
+   "domain": "数据分析",
+   "title": "Guide to OpenConstructionERP: architecture, modules, API surface and quick start"
+  },
+  {
+   "id": "ddc-oce-property-dev",
+   "domain": "BIM 与模型",
+   "title": "Property development lifecycle in OpenConstructionERP: lead to SPA to handover —"
+  },
+  {
+   "id": "ddc-oce-scheduling-4d5d",
+   "domain": "进度计划",
+   "title": "4D scheduling and 5D cost modelling in OpenConstructionERP: build task schedules"
+  },
+  {
+   "id": "ddc-oce-tendering",
+   "domain": "造价与算量",
+   "title": "Tendering and reporting in OpenConstructionERP: prepare tender BOQs, compare bid"
+  },
+  {
+   "id": "ddc-oce-validation-engine",
+   "domain": "造价与算量",
+   "title": "Use the OpenConstructionERP validation engine: rule packs (BOQ quality, DIN 276,"
+  },
+  {
+   "id": "ddc-ontology-mapper",
+   "domain": "数据分析",
+   "title": "Map construction data to standard ontologies. Create semantic mappings between d"
+  },
+  {
+   "id": "ddc-open-construction-estimate",
+   "domain": "造价与算量",
+   "title": "Access and utilize open construction pricing databases. Match BIM elements to st"
+  },
+  {
+   "id": "ddc-open-data-integrator",
+   "domain": "造价与算量",
+   "title": "Integrate open construction datasets. Combine open data sources for enhanced ana"
+  },
+  {
+   "id": "ddc-pandas-construction-analysis",
+   "domain": "数据分析",
+   "title": "Comprehensive Pandas toolkit for construction data analysis. Filter, group, aggr"
+  },
+  {
+   "id": "ddc-parquet-converter",
+   "domain": "数据分析",
+   "title": "Convert construction data to/from Parquet format. Optimize storage, enable fast "
+  },
+  {
+   "id": "ddc-payment-application-generator",
+   "domain": "财务与商务",
+   "title": "Generate AIA-style payment applications. Track schedule of values, calculate ret"
+  },
+  {
+   "id": "ddc-payment-application-processor",
+   "domain": "财务与商务",
+   "title": "Process construction payment applications. Validate schedule of values, calculat"
+  },
+  {
+   "id": "ddc-pdf-construction",
+   "domain": "工程资料与文档",
+   "title": "PDF processing for construction documents: RFIs, submittals, specifications, dra"
+  },
+  {
+   "id": "ddc-pdf-report-generator",
+   "domain": "工程资料与文档",
+   "title": "Automatically generate PDF reports from construction data. Create formatted proj"
+  },
+  {
+   "id": "ddc-pdf-to-structured",
+   "domain": "工程资料与文档",
+   "title": "Extract structured data from construction PDFs. Convert specifications, BOMs, sc"
+  },
+  {
+   "id": "ddc-permit-tracking-automation",
+   "domain": "工程资料与文档",
+   "title": "Automate construction permit tracking and management. Monitor application status"
+  },
+  {
+   "id": "ddc-portfolio-dashboard",
+   "domain": "数据分析",
+   "title": "Multi-project portfolio analytics dashboard. Aggregate KPIs across projects, tra"
+  },
+  {
+   "id": "ddc-pptx-construction",
+   "domain": "工程资料与文档",
+   "title": "PowerPoint generation for construction: project updates, stakeholder presentatio"
+  },
+  {
+   "id": "ddc-predictive-analytics-construction",
+   "domain": "数据分析",
+   "title": "Forecast project outcomes using historical data: cost overruns, schedule delays,"
+  },
+  {
+   "id": "ddc-prefab-optimization",
+   "domain": "现场与智慧工地",
+   "title": "Optimize prefabrication and modular construction workflows. Plan module sequenci"
+  },
+  {
+   "id": "ddc-price-api",
+   "domain": "造价与算量",
+   "title": "Fetch construction material prices from open APIs. Track price trends, regional "
+  },
+  {
+   "id": "ddc-productivity-analyzer",
+   "domain": "现场与智慧工地",
+   "title": "Analyze labor productivity from site data. Compare planned vs actual, identify t"
+  },
+  {
+   "id": "ddc-progress-monitoring-cv",
+   "domain": "现场与智慧工地",
+   "title": "Monitor construction progress using computer vision. Analyze site photos and dro"
+  },
+  {
+   "id": "ddc-progress-photo-analyzer",
+   "domain": "现场与智慧工地",
+   "title": "Analyze construction site photos to track progress, detect safety issues, and co"
+  },
+  {
+   "id": "ddc-project-closeout-checklist",
+   "domain": "工程资料与文档",
+   "title": "Manage project closeout activities. Track completion of documentation, warrantie"
+  },
+  {
+   "id": "ddc-project-kpi-dashboard",
+   "domain": "数据分析",
+   "title": "Create interactive KPI dashboards for construction projects. Track schedule, cos"
+  },
+  {
+   "id": "ddc-prompt-templates",
+   "domain": "BIM 与模型",
+   "title": "Reusable prompt templates for construction AI tasks: cost estimation, schedule a"
+  },
+  {
+   "id": "ddc-punch-list-manager",
+   "domain": "工程资料与文档",
+   "title": "Digital punch list management for construction project closeout. Track deficienc"
+  },
+  {
+   "id": "ddc-qto-report",
+   "domain": "造价与算量",
+   "title": "Generate Quantity Take-Off (QTO) reports from BIM/CAD data. Extract volumes, are"
+  },
+  {
+   "id": "ddc-quality-control-workflow",
+   "domain": "安全与质量",
+   "title": "Construction quality control workflow automation. Manage QC inspections, track d"
+  },
+  {
+   "id": "ddc-rag-construction",
+   "domain": "数据分析",
+   "title": "Build RAG systems for construction knowledge bases. Create searchable AI-powered"
+  },
+  {
+   "id": "ddc-resource-allocation-optimizer",
+   "domain": "物资与设备",
+   "title": "Optimize construction resource allocation across activities. Level resources, re"
+  },
+  {
+   "id": "ddc-resource-leveler",
+   "domain": "物资与设备",
+   "title": "Level and optimize construction resource allocation across project schedule. Bal"
+  },
+  {
+   "id": "ddc-resource-pool-optimizer",
+   "domain": "物资与设备",
+   "title": "Optimize shared resource pools across multiple construction projects. Balance re"
+  },
+  {
+   "id": "ddc-retention-tracker",
+   "domain": "财务与商务",
+   "title": "Track construction retainage/retention amounts. Monitor held amounts by subcontr"
+  },
+  {
+   "id": "ddc-rfi-management",
+   "domain": "工程资料与文档",
+   "title": "Complete RFI (Request for Information) management system. Create, track, route, "
+  },
+  {
+   "id": "ddc-risk-assessment-ml",
+   "domain": "数据分析",
+   "title": "Apply machine learning for construction project risk assessment. Predict schedul"
+  },
+  {
+   "id": "ddc-rvt-to-excel",
+   "domain": "BIM 与模型",
+   "title": "Convert RVT/RFA files to Excel databases. Extract BIM element data, properties, "
+  },
+  {
+   "id": "ddc-rvt-to-ifc",
+   "domain": "BIM 与模型",
+   "title": "Convert RVT files to IFC format. Support IFC2x3, IFC4, IFC4.3 with customizable "
+  },
+  {
+   "id": "ddc-safety-compliance-checker",
+   "domain": "安全与质量",
+   "title": "Automated safety compliance verification for construction sites. Check PPE usage"
+  },
+  {
+   "id": "ddc-safety-inspection",
+   "domain": "安全与质量",
+   "title": "Digital safety inspection system for construction sites. Checklists, hazard trac"
+  },
+  {
+   "id": "ddc-safety-inspection-checklist",
+   "domain": "安全与质量",
+   "title": "Digital safety inspection checklists for construction sites. Generate, conduct, "
+  },
+  {
+   "id": "ddc-scenario-planner",
+   "domain": "数据分析",
+   "title": "What-if analysis for construction projects: model different scenarios and their "
+  },
+  {
+   "id": "ddc-schedule-compression",
+   "domain": "进度计划",
+   "title": "Compress construction schedules using crashing and fast-tracking techniques. Ana"
+  },
+  {
+   "id": "ddc-schedule-cost-link",
+   "domain": "造价与算量",
+   "title": "Link schedule activities to cost items. Create cost-loaded schedules, generate c"
+  },
+  {
+   "id": "ddc-schedule-delay-analyzer",
+   "domain": "进度计划",
+   "title": "Analyze schedule delays, identify causes, and calculate time impacts using delay"
+  },
+  {
+   "id": "ddc-schedule-forecaster",
+   "domain": "进度计划",
+   "title": "Predict project completion dates using ML models. Forecast schedule delays based"
+  },
+  {
+   "id": "ddc-schema-validation",
+   "domain": "BIM 与模型",
+   "title": "JSON/data schema validation for construction data exchange: API payloads, file i"
+  },
+  {
+   "id": "ddc-security-review-construction",
+   "domain": "数据分析",
+   "title": "Security review checklist for construction software systems. Use when building i"
+  },
+  {
+   "id": "ddc-semantic-search-cwicr",
+   "domain": "造价与算量",
+   "title": "Semantic search in the DDC CWICR construction cost database using vector embeddi"
+  },
+  {
+   "id": "ddc-sensor-data-aggregator",
+   "domain": "现场与智慧工地",
+   "title": "Aggregate and analyze IoT sensor data from construction sites. Collect data from"
+  },
+  {
+   "id": "ddc-site-logistics-optimization",
+   "domain": "现场与智慧工地",
+   "title": "Optimize construction site logistics including material delivery scheduling, cra"
+  },
+  {
+   "id": "ddc-specification-extractor",
+   "domain": "工程资料与文档",
+   "title": "Extract structured data from construction specifications. Parse CSI sections, re"
+  },
+  {
+   "id": "ddc-sql-query-builder",
+   "domain": "数据分析",
+   "title": "Build SQL queries for construction databases. Generate optimized SQL queries for"
+  },
+  {
+   "id": "ddc-standards-compliance-checker",
+   "domain": "安全与质量",
+   "title": "Check data compliance with construction standards. Validate data against ISO 196"
+  },
+  {
+   "id": "ddc-subcontractor-payment-tracker",
+   "domain": "物资与设备",
+   "title": "Track subcontractor payments, lien waivers, and compliance. Manage payment sched"
+  },
+  {
+   "id": "ddc-subcontractor-prequalification",
+   "domain": "物资与设备",
+   "title": "Prequalify subcontractors based on safety, financial, and performance criteria."
+  },
+  {
+   "id": "ddc-submittal-tracker",
+   "domain": "工程资料与文档",
+   "title": "Track construction submittals through the review process. Manage approvals, revi"
+  },
+  {
+   "id": "ddc-telegram-field-bot",
+   "domain": "现场与智慧工地",
+   "title": "Build Telegram bots for construction field workers. Real-time reporting, photo u"
+  },
+  {
+   "id": "ddc-toolbox-talk-generator",
+   "domain": "安全与质量",
+   "title": "Generate safety toolbox talks for construction crews. Create contextual safety b"
+  },
+  {
+   "id": "ddc-uberization-readiness",
+   "domain": "数据分析",
+   "title": "Assess company readiness for construction industry uberization. Analyze data tra"
+  },
+  {
+   "id": "ddc-unit-price-database-manager",
+   "domain": "造价与算量",
+   "title": "Manage construction unit price databases: update prices, track vendors, apply lo"
+  },
+  {
+   "id": "ddc-validation-rules-builder",
+   "domain": "BIM 与模型",
+   "title": "Build validation rules for construction data. Create RegEx and logic-based valid"
+  },
+  {
+   "id": "ddc-vector-search",
+   "domain": "数据分析",
+   "title": "Implement semantic vector search for construction data. Build AI-powered search "
+  },
+  {
+   "id": "ddc-verification-loop-construction",
+   "domain": "BIM 与模型",
+   "title": "Comprehensive verification system for construction automation deliverables. Use "
+  },
+  {
+   "id": "ddc-voice-to-report",
+   "domain": "现场与智慧工地",
+   "title": "Convert voice recordings to structured construction reports. Field workers speak"
+  },
+  {
+   "id": "ddc-warranty-tracker",
+   "domain": "工程资料与文档",
+   "title": "Track and manage construction warranties. Monitor expiration dates, claims, and "
+  },
+  {
+   "id": "ddc-weather-api",
+   "domain": "现场与智慧工地",
+   "title": "Fetch weather data for construction scheduling. Historical data, forecasts, and "
+  },
+  {
+   "id": "ddc-weather-impact-analysis",
+   "domain": "现场与智慧工地",
+   "title": "Analyze weather data impact on construction schedules. Predict weather delays, o"
+  },
+  {
+   "id": "ddc-weather-impact-scheduler",
+   "domain": "进度计划",
+   "title": "Analyze weather impact on construction schedule. Predict delays and adjust activ"
+  },
+  {
+   "id": "ddc-workflow-automation",
+   "domain": "数据分析",
+   "title": "Automate construction data workflows. Build ETL pipelines and DAG workflows for "
+  },
+  {
+   "id": "ddc-xlsx-construction",
+   "domain": "造价与算量",
+   "title": "Excel/spreadsheet processing for construction: estimates, schedules, tracking lo"
+  },
+  {
+   "id": "ddc-xml-reader",
+   "domain": "数据分析",
+   "title": "Read and parse XML from construction systems - P6 schedules, BSDD exports, IFC-X"
+  }
+ ]
+}

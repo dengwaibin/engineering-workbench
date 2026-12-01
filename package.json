@@ -1,0 +1,39 @@
+{
+  "name": "@local/engineering-workbench",
+  "version": "1.2.0",
+  "private": true,
+  "description": "工程项目管理调度台：一句话匹配技能与专家并派发；内置工程软件桥接（品茗节点详图/筑业归档目录复用 + AutoCAD/ezdxf 出图 + ifcopenshell 读 BIM + shapely 几何计算），Agent 可直接调用。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "python/*.py",
+    "python/*.json",
+    "python/*.md",
+    "python/vendor/*.js",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "validate-catalog.cjs",
+    "sync-catalog.cjs",
+    "test-routing.cjs",
+    "lint-scope.cjs",
+    "nightly-patrol.cjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
