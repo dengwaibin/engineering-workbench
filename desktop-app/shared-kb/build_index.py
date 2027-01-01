@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""扫描 shared-kb/docs/*.md，生成 index.json（精简索引）与 export.json（完整导出包）。"""
+"""扫描 shared-kb/docs/*.md，生成 index.json（含正文，供公共镜像一次同步）与 export.json（完整导出包）。"""
 import datetime
 import hashlib
 import json
@@ -57,7 +57,9 @@ def main():
         'format': 'eng-shared-kb-index-v1',
         'name': '工程管理共享知识库',
         'updatedAt': now,
-        'docs': [{k: v for k, v in d.items() if k != 'content'} for d in docs],
+        # index.json 直接内嵌正文：公共镜像被限流 / raw 被阻断时，一次 Contents API 请求即可完成同步，
+        # 不再每篇文档单独发请求（匿名 API 每小时仅 60 次）。
+        'docs': docs,
     }
     export = {'format': 'eng-shared-kb-v1', 'name': '工程管理共享知识库', 'exported_at': now, 'docs': docs}
     with open(os.path.join(HERE, 'index.json'), 'w', encoding='utf-8') as f:

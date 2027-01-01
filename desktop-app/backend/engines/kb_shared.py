@@ -371,6 +371,7 @@ def list_docs(q='', category='', limit=60, offset=0):
             d = dict(x)
             d['snippet'] = d.get('summary') or ''
             d['id'] = d.get('id') or d.get('slug')
+            d.pop('content', None)  # 列表不传正文；正文由 get_doc 按需取（索引已内嵌时无需再联网）
             out_items.append(d)
         return {'total': total, 'items': out_items, 'limit': len(out_items), 'offset': offset,
                 'categories': [{'name': k, 'count': v} for k, v in sorted(cats.items(), key=lambda kv: -kv[1])],

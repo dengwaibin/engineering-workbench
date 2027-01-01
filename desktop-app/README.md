@@ -6,6 +6,16 @@
 
 ### Windows
 
+**方式 A：下载 Release 压缩包（推荐给非开发者）**
+
+下载仓库 Releases 中的 `engineering-workbench-desktop-app-v1.0.0.zip`，解压后在该目录运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+**方式 B：克隆仓库安装**
+
 ```powershell
 git clone https://github.com/dengwaibin/engineering-workbench.git
 cd engineering-workbench\desktop-app
