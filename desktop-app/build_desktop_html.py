@@ -209,6 +209,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
         <button class="rbtn icon" id="rsideZoomIn" title="放大">＋</button>
       </span>
       <a class="rbtn" id="rsideNew" target="_blank" rel="noopener" title="在新窗口打开原文件">↗ 新窗口</a>
+      <button class="rbtn" id="rsideEdit" style="display:none" title="在方案预览交互编辑器中打开，可直接改标题/正文/表格并另存新版本">✎ 交互编辑</button>
       <a class="rbtn" id="rsideDl" download title="下载原文件">⬇ 下载</a>
       <button class="rbtn" id="rsideClose" title="关闭预览栏">✕</button>
     </div>
@@ -265,7 +266,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
   var RPV={open:false,tabs:[],activeId:'',seq:0,libs:{}};
   var $layout=document.getElementById('layout'), $rside=document.getElementById('rside'), $rbody=document.getElementById('rsideBody'), $rtabs=document.getElementById('rsideTabs');
   var $rtype=document.getElementById('rsideType'), $rtitle=document.getElementById('rsideTitle'), $rmeta=document.getElementById('rsideMeta');
-  var $rfoot=document.getElementById('rsideFoot'), $rnew=document.getElementById('rsideNew'), $rdl=document.getElementById('rsideDl'), $rzoom=document.getElementById('rsideZoom'), $rzi=document.getElementById('rsideZoomInfo');
+  var $rfoot=document.getElementById('rsideFoot'), $rnew=document.getElementById('rsideNew'), $rdl=document.getElementById('rsideDl'), $rzoom=document.getElementById('rsideZoom'), $rzi=document.getElementById('rsideZoomInfo'), $redit=document.getElementById('rsideEdit');
   RPV.emptyEl=$rbody.querySelector('.rempty');
   var EXT_KIND={doc:'Word',docx:'Word',xls:'Excel',xlsx:'Excel',xlsm:'Excel',csv:'表格',ppt:'PPT',pptx:'PPT',pdf:'PDF',jpg:'图片',jpeg:'图片',png:'图片',gif:'图片',bmp:'图片',webp:'图片',svg:'图片',mp4:'视频',webm:'视频',ogg:'视频',mov:'视频',mp3:'音频',wav:'音频',m4a:'音频',aac:'音频',flac:'音频',txt:'文本',md:'Markdown',json:'JSON',log:'日志',xml:'XML',ini:'配置',yml:'YAML',yaml:'YAML',html:'网页',htm:'网页',dwg:'图纸',dxf:'图纸',zip:'压缩包',rar:'压缩包','7z':'压缩包'};
   function extOf(name,ext){ var e=String(ext||'').replace(/^\./,'').toLowerCase(); if(!e){ var m=String(name||'').match(/\.([A-Za-z0-9]+)$/); e=m?m[1].toLowerCase():''; } return e; }
@@ -278,7 +279,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
   function rActive(){ for(var i=0;i<RPV.tabs.length;i++){ if(RPV.tabs[i].id===RPV.activeId) return RPV.tabs[i]; } return null; }
   function rSideOpen(){ $layout.classList.add('rside-open'); RPV.open=true; var b=document.getElementById('btnPreview'); if(b) b.classList.add('on'); rSyncNativeDock(); }
   function rSideClose(){ $layout.classList.remove('rside-open'); RPV.open=false; var b=document.getElementById('btnPreview'); if(b) b.classList.remove('on'); rSyncNativeDock(); }
-  function rClearHead(){ $rtype.textContent='预览'; $rtitle.textContent='文件预览'; $rtitle.title=''; $rmeta.textContent=''; $rnew.style.display='none'; $rdl.style.display='none'; $rzoom.style.display='none'; $rfoot.textContent='支持 Word · Excel · PPT · PDF · 图片 · 音视频 · 文本 · 腾讯文档'; }
+  function rClearHead(){ $rtype.textContent='预览'; $rtitle.textContent='文件预览'; $rtitle.title=''; $rmeta.textContent=''; $rnew.style.display='none'; $rdl.style.display='none'; $rzoom.style.display='none'; if($redit) $redit.style.display='none'; $rfoot.textContent='支持 Word · Excel · PPT · PDF · 图片 · 音视频 · 文本 · 腾讯文档'; }
   function rSetHead(tab){
     $rtype.textContent=tab.kind||'预览';
     $rtitle.textContent=tab.name||'文件预览'; $rtitle.title=tab.name||'';
@@ -286,6 +287,11 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
     $rnew.style.display=tab.inlineUrl?'':'none'; if(tab.inlineUrl) $rnew.href=tab.inlineUrl;
     $rdl.style.display=tab.dlUrl?'':'none'; if(tab.dlUrl) $rdl.href=tab.dlUrl;
     $rzoom.style.display=tab.zoomable?'flex':'none';
+    if($redit){
+      var canEdit=tab && tab.type==='file' && (String(tab.ext||'').toLowerCase()==='docx' || /\.docx$/i.test(String(tab.path||tab.name||''))) && tab.editable!==false;
+      $redit.style.display=canEdit?'':'none';
+      $redit.title=canEdit?'在方案预览交互编辑器中打开：直接改标题/正文/表格、增删段落和表格行，保存生成新版本':'';
+    }
     if($rzi) $rzi.textContent=Math.round((tab.zoom||1)*100)+'%';
     $rfoot.textContent=tab.type==='web' ? (tab.inlineUrl||tab.name||'') : ((tab.path||tab.name)+(tab.path?('　·　'+(tab.kind||'文件')+'　·　'+(tab.nativeLabel||'原文件预览')):''));
   }
@@ -716,11 +722,11 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
       key=opts.key||('file:'+stripInline(base||path||name));
     }
     var existing=null; for(var i=0;i<RPV.tabs.length;i++){ if(RPV.tabs[i].key===key) existing=RPV.tabs[i]; }
-    if(existing){ rActivate(existing.id); return; }
+    if(existing){ if(opts.editable===false) existing.editable=false; rActivate(existing.id); return; }
     var id='rt'+(++RPV.seq);
     var pane=document.createElement('div'); pane.className='rpane'; pane.setAttribute('data-tab-id',id);
     $rbody.appendChild(pane);
-    var tab={id:id,key:key,type:isWeb?'web':'file',path:path,name:name,kind:kind,ext:ext,base:base,inlineUrl:inlineUrl,dlUrl:dlUrl,meta:'',zoomable:false,zoom:1,el:pane,loaded:false,closed:false,rendered:false};
+    var tab={id:id,key:key,type:isWeb?'web':'file',path:path,name:name,kind:kind,ext:ext,base:base,inlineUrl:inlineUrl,dlUrl:dlUrl,editable:opts.editable!==false,meta:'',zoomable:false,zoom:1,el:pane,loaded:false,closed:false,rendered:false};
     tab.nativeLabel=(ext==='docx'||ext==='xlsx'||ext==='xlsm'||ext==='pptx')?'原格式直渲染':(ext==='xls'||ext==='csv'?'原格式直渲染':(ext==='doc'||ext==='ppt'?'旧版兼容渲染':'原文件预览'));
     RPV.tabs.push(tab);
     if(RPV.emptyEl) RPV.emptyEl.style.display='none';
@@ -731,6 +737,16 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
   window.__engOpenWebTab=rOpenWebTab;
   window.__engClosePreview=rSideClose;
   document.getElementById('rsideClose').onclick=function(){ if(window.__engCloseAllPreview) window.__engCloseAllPreview(); else rSideClose(); };
+  if($redit) $redit.onclick=function(){
+    var t=rActive(); if(!t) return;
+    var p=t.path||''; if(!p){ toast('该标签页没有可编辑的本地 Word 路径',true); return; }
+    try{
+      if(typeof window.__EWB_OPEN_PLAN_EDITOR__==='function' && window.__EWB_OPEN_PLAN_EDITOR__({path:p,name:t.name||''})){
+        toast('已载入「方案预览 · 交互编制」，可直接修改并保存新版本'); return;
+      }
+    }catch(_e){}
+    location.href=location.pathname+'?edit=1&path='+encodeURIComponent(p)+(t.name?('&name='+encodeURIComponent(t.name)):'')+'#plan-compile';
+  };
   document.getElementById('rsideZoomIn').onclick=function(){ var t=rActive(); if(t) rSetZoom((t.zoom||1)+0.25); };
   document.getElementById('rsideZoomOut').onclick=function(){ var t=rActive(); if(t) rSetZoom((t.zoom||1)-0.25); };
   document.getElementById('btnPreview').onclick=function(){ if(RPV.open){ rSideClose(); return; } rSideOpen(); if(RPV.tabs.length&&RPV.activeId) rActivate(RPV.activeId); else rShowEmpty(); };

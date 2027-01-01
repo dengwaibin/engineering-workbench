@@ -255,16 +255,22 @@ window.__ModuleLoader__.load({
       const [acBusy, setAcBusy] = useState(false);
       const [drawingsText, setDrawingsText] = useState('');
       const [citationsText, setCitationsText] = useState('');
-      /* [Word 预览交互编辑 2026-12-29] */
+      /* [Word 预览交互编辑 2026-12-29 · 2027-01-01 增强为真实交互编制] */
       const [pvModel, setPvModel] = useState(null);
-      const [pvPath, setPvPath] = useState('');
+      const [pvPath, setPvPath] = useState(props.initialEditPath || '');
       const [pvBusy, setPvBusy] = useState(false);
       const [pvErr, setPvErr] = useState('');
       const [pvInfo, setPvInfo] = useState('');
       const [pvEdits, setPvEdits] = useState({});
       const [pvTableEdits, setPvTableEdits] = useState({});
+      const [pvStyleEdits, setPvStyleEdits] = useState({});
+      const [pvTableOps, setPvTableOps] = useState([]);
       const [pvInserts, setPvInserts] = useState([]);
       const [pvDeletes, setPvDeletes] = useState({});
+      const [pvFind, setPvFind] = useState('');
+      const [pvReplace, setPvReplace] = useState('');
+      const [pvAudit, setPvAudit] = useState(null);
+      const [pvActiveBid, setPvActiveBid] = useState(null);
       /* [Mermaid 流程图能力状态：仅用于编制链路附图，不作为独立绘图页] */
       const [dgHealth, setDgHealth] = useState(null);
       useEffect(() => {
@@ -345,6 +351,10 @@ window.__ModuleLoader__.load({
         } catch (e) { setErr(String(e && e.message || e)); }
         finally { setAcBusy(false); }
       };
+      const resetPvEdits = () => {
+        setPvEdits({}); setPvTableEdits({}); setPvStyleEdits({}); setPvTableOps([]);
+        setPvInserts([]); setPvDeletes({}); setPvAudit(null); setPvActiveBid(null);
+      };
       const loadPreview = async (p) => {
         const path = p || '';
         if (!path) { setPvErr('没有可预览的 Word 文件路径'); return; }
@@ -354,35 +364,135 @@ window.__ModuleLoader__.load({
           const m = r && r.data ? r.data : r;
           if (!m || !m.ok) throw new Error((m && m.error) || '预览失败');
           setPvModel(m); setPvPath(m.relPath || path);
-          setPvEdits({}); setPvTableEdits({}); setPvInserts([]); setPvDeletes({});
+          resetPvEdits();
         } catch (e) { setPvErr(String((e && e.message) || e)); }
         setPvBusy(false);
       };
-      const savePreview = async () => {
+      /* 读取界面上当前可见的编辑结果（含仍在输入、尚未失焦的段落/单元格），保证 Ctrl+S 或按钮保存不丢最后一段 */
+      const readLivePv = () => {
         const edits = Object.assign({}, pvEdits);
-        const tableEdits = Object.keys(pvTableEdits).map((k) => { const q = k.split(':'); return { b: Number(q[0]), r: Number(q[1]), c: Number(q[2]), text: pvTableEdits[k] }; });
-        const inserts = pvInserts.filter((x) => String(x.text || '').trim()).map((x) => ({ after: x.after, text: x.text, style: 'p' }));
+        const tableMap = {};
+        const insertsMap = {};
+        try {
+          const blks = document.querySelectorAll('.wpv-blk[data-bid]');
+          Array.prototype.forEach.call(blks, (el) => {
+            const bid = String(el.getAttribute('data-bid') || '');
+            if (!bid) return;
+            const orig = String(el.getAttribute('data-orig') || '');
+            const tx = String(el.innerText || '').replace(/\n+$/g, '');
+            if (tx === orig) delete edits[bid]; else edits[bid] = tx;
+          });
+          const tds = document.querySelectorAll('.wpv-td[data-key]');
+          Array.prototype.forEach.call(tds, (el) => {
+            const k = String(el.getAttribute('data-key') || '');
+            if (!k) return;
+            const orig = String(el.getAttribute('data-orig') || '');
+            const tx = String(el.innerText || '').replace(/\n+$/g, '');
+            if (tx !== orig) tableMap[k] = tx;
+          });
+          const insEls = document.querySelectorAll('.wpv-ins-blk[data-ins]');
+          Array.prototype.forEach.call(insEls, (el) => {
+            const idx = Number(el.getAttribute('data-ins'));
+            if (!isNaN(idx)) insertsMap[idx] = String(el.innerText || '').replace(/\n+$/g, '');
+          });
+        } catch (e) {}
+        const inserts = pvInserts.map((x, i) => Object.assign({}, x, { text: insertsMap[i] != null ? insertsMap[i] : (x.text || '') }));
+        return { edits: edits, tableEdits: tableMap, inserts: inserts };
+      };
+      /* 结构化操作前先把当前界面上的文字（含未失焦）收进状态，避免改样式/插段/增删行时丢失刚输入的内容 */
+      const syncLivePv = () => {
+        try {
+          if (document.activeElement && document.activeElement.blur && document.activeElement.classList && (document.activeElement.classList.contains('wpv-blk') || document.activeElement.classList.contains('wpv-td'))) document.activeElement.blur();
+          const live = readLivePv();
+          setPvEdits(live.edits);
+          setPvTableEdits(live.tableEdits);
+          setPvInserts(live.inserts);
+          return live;
+        } catch (e) { return { edits: pvEdits, tableEdits: pvTableEdits, inserts: pvInserts }; }
+      };
+      const savePreview = async (withAudit) => {
+        try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+        const live = readLivePv();
+        const edits = live.edits;
+        const tableEdits = Object.keys(live.tableEdits).map((k) => { const q = k.split(':'); return { b: Number(q[0]), r: Number(q[1]), c: Number(q[2]), text: live.tableEdits[k] }; });
+        const inserts = live.inserts.filter((x) => String(x.text || '').trim()).map((x) => ({ after: x.after, text: x.text, style: x.style || 'p' }));
         const deletes = Object.keys(pvDeletes).filter((k) => pvDeletes[k]).map(Number);
-        if (!Object.keys(edits).length && !tableEdits.length && !inserts.length && !deletes.length) { setPvInfo('没有检测到修改项，无需保存'); return; }
+        const blockStyles = Object.keys(pvStyleEdits).map((k) => ({ bid: Number(k), style: pvStyleEdits[k] }));
+        const tableOps = pvTableOps.slice();
+        const totalN = Object.keys(edits).length + tableEdits.length + inserts.length + deletes.length + blockStyles.length + tableOps.length;
+        if (!totalN) { setPvInfo('没有检测到修改项，无需保存'); return; }
         const cur = pvPath || (pvModel && pvModel.relPath) || '';
         if (!cur) { setPvErr('缺少预览文件路径'); return; }
         setPvBusy(true); setPvErr(''); setPvInfo('');
         try {
-          const r = await hostPost(API.planDocxEdit, { path: cur, edits: edits, tableEdits: tableEdits, inserts: inserts, deletes: deletes });
+          const r = await hostPost(API.planDocxEdit, { path: cur, edits: edits, tableEdits: tableEdits, inserts: inserts, deletes: deletes, blockStyles: blockStyles, tableOps: tableOps });
           const d = r && r.data ? r.data : r;
           if (!d || !d.ok) throw new Error((d && d.error) || '保存失败');
           const ch = d.changed || {};
-          const msg = '已生成新版本：' + d.name + '（段落 ' + (ch.paragraphs || 0) + ' · 表格单元格 ' + (ch.cells || 0) + ' · 新增段落 ' + (ch.inserted || 0) + ' · 删除段落 ' + (ch.deleted || 0) + (ch.skipped ? ' · 跳过 ' + ch.skipped : '') + '）';
+          const msg = '已生成新版本：' + d.name + '（段落 ' + (ch.paragraphs || 0) + ' · 样式 ' + (ch.styled || 0) + ' · 表格单元格 ' + (ch.cells || 0) + ' · 表格行 +' + (ch.rowsAdded || 0) + '/-' + (ch.rowsDeleted || 0) + ' · 新增段落 ' + (ch.inserted || 0) + ' · 删除段落 ' + (ch.deleted || 0) + (ch.skipped ? ' · 跳过 ' + ch.skipped : '') + '）';
+          const newRel = d.relPath || d.previewPath || '';
+          const newAbs = d.file || d.absPath || '';
           setAcDeliver((old) => {
             if (!old) return old;
             const doc = old.data && old.data.ok !== undefined ? old.data : old;
-            const nd = Object.assign({}, doc, { file: d.relPath || d.previewPath, path: d.relPath || d.previewPath, previewPath: d.relPath || d.previewPath, absPath: d.absPath || doc.absPath || '', downloadUrl: d.downloadUrl || doc.downloadUrl, name: d.name || doc.name, bytes: d.bytes || doc.bytes, editedFrom: doc.file || doc.path || '' });
+            const nd = Object.assign({}, doc, { file: newRel, path: newRel, previewPath: newRel, absPath: newAbs || doc.absPath || '', downloadUrl: d.downloadUrl || doc.downloadUrl, name: d.name || doc.name, bytes: d.bytes || doc.bytes, editedFrom: doc.file || doc.path || '' });
             return old.data && old.data.ok !== undefined ? Object.assign({}, old, { data: nd }) : nd;
           });
-          await loadPreview(d.relPath || d.previewPath);
+          setResult((old) => old ? Object.assign({}, old, { file: newRel, path: newRel, previewPath: newRel, downloadUrl: d.downloadUrl || old.downloadUrl, name: d.name || old.name, bytes: d.bytes || old.bytes }) : old);
+          await loadPreview(newRel);
           setPvInfo(msg);
+          if (withAudit) {
+            try {
+              const rawAudit = await hostPost(API.planAudit, { docx: newAbs });
+              const a = rawAudit && rawAudit.data ? rawAudit.data : rawAudit;
+              setPvAudit(a && a.ok ? a : { ok: false, error: (a && a.error) || '体检失败' });
+            } catch (ae) { setPvAudit({ ok: false, error: String((ae && ae.message) || ae) }); }
+          }
         } catch (e) { setPvErr(String((e && e.message) || e)); }
         setPvBusy(false);
+      };
+      /* 查找替换：直接改段落/表格/新增段落，保存时统一回写 Word */
+      const replaceAllInDoc = () => {
+        const find = pvFind || '';
+        if (!find) { setPvInfo('请先输入要查找的内容'); return; }
+        try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+        const live = readLivePv();
+        const rep = pvReplace == null ? '' : String(pvReplace);
+        const blocks = (pvModel && pvModel.blocks) || [];
+        let hits = 0;
+        const nextEdits = Object.assign({}, live.edits);
+        const nextTable = Object.assign({}, live.tableEdits);
+        const countOcc = (s) => String(s || '').split(find).length - 1;
+        blocks.forEach((b) => {
+          if (b.type === 'image' || b.type === 'table') return;
+          const orig = b.text || '';
+          const cur = nextEdits[b.bid] != null ? nextEdits[b.bid] : orig;
+          if (cur.indexOf(find) < 0) return;
+          hits += countOcc(cur);
+          const nv = cur.split(find).join(rep);
+          if (nv === orig) delete nextEdits[b.bid]; else nextEdits[b.bid] = nv;
+        });
+        blocks.forEach((b) => {
+          if (b.type !== 'table') return;
+          const rows = b.rows || [];
+          rows.forEach((row, r) => row.forEach((cell, c) => {
+            const k = b.bid + ':' + r + ':' + c;
+            const cur = nextTable[k] != null ? nextTable[k] : cell;
+            if (cur.indexOf(find) < 0) return;
+            hits += countOcc(cur);
+            const nv = cur.split(find).join(rep);
+            if (nv === cell) delete nextTable[k]; else nextTable[k] = nv;
+          }));
+        });
+        const nextIns = live.inserts.map((x) => {
+          const t = String(x.text || '');
+          if (!t || t.indexOf(find) < 0) return x;
+          hits += countOcc(t);
+          return Object.assign({}, x, { text: t.split(find).join(rep) });
+        });
+        if (!hits) { setPvInfo('未找到「' + find + '」，未做替换'); return; }
+        setPvEdits(nextEdits); setPvTableEdits(nextTable); setPvInserts(nextIns);
+        setPvInfo('已替换 ' + hits + ' 处「' + find + '」为「' + rep + '」（尚未保存，确认后点保存生成新 Word）');
       };
       useEffect(() => {
         if (step !== 6 || pvModel || pvBusy) return;
@@ -390,6 +500,30 @@ window.__ModuleLoader__.load({
         const p = pvPath || (dl && (dl.previewPath || dl.file)) || '';
         if (p) loadPreview(p);
       }, [step]);
+      /* [右侧栏「交互编辑」入口] 在方案编制页内直接把文档载入第 6 步编辑器 */
+      useEffect(() => {
+        const handler = (opts) => {
+          const p = opts && (opts.path || opts.file);
+          if (!p) return false;
+          setPvPath(p); setPvModel(null); resetPvEdits(); setPvErr(''); setPvInfo('');
+          if (step === 6) loadPreview(p); else setStep(6);
+          return true;
+        };
+        window.__EWB_OPEN_PLAN_EDITOR__ = handler;
+        return () => { if (window.__EWB_OPEN_PLAN_EDITOR__ === handler) { try { delete window.__EWB_OPEN_PLAN_EDITOR__; } catch (e) { window.__EWB_OPEN_PLAN_EDITOR__ = null; } } };
+      }, [step]);
+      /* Ctrl+S 保存新版本（含未失焦文字） */
+      useEffect(() => {
+        if (step !== 6) return;
+        const onKey = (e) => {
+          if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 's') {
+            e.preventDefault();
+            if (!pvBusy && pvModel) savePreview(false);
+          }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, [step, pvBusy, pvModel, pvPath, pvEdits, pvTableEdits, pvStyleEdits, pvTableOps, pvInserts, pvDeletes]);
       const [cdCatQuery, setCdCatQuery] = useState('');
       const [cdCatCode, setCdCatCode] = useState('');
       /* [点击模板自动进下一步 + 工作区文件识别填充 2026-12-24] */
@@ -414,7 +548,7 @@ window.__ModuleLoader__.load({
       const previewTemplate = (tpl) => {
         if (!tpl || !tpl.path) return;
         try {
-          if (window.__engOpenPreview) window.__engOpenPreview({ path: tpl.path, name: tpl.name || tpl.templateName || '', ext: 'docx' });
+          if (window.__engOpenPreview) window.__engOpenPreview({ path: tpl.path, name: tpl.name || tpl.templateName || '', ext: 'docx', editable: false });
         } catch (e) {}
       };
       const parseInfoText = (text, fname) => {
@@ -627,7 +761,7 @@ window.__ModuleLoader__.load({
         [3, zh ? '③ 项目信息与定值' : '3 Project & params'],
         [4, zh ? '④ 出稿与体检' : '4 Compile & audit'],
         [5, zh ? '⑤ Agent看板与交付' : '5 Agent board & delivery'],
-        [6, zh ? '⑥ Word预览编辑' : '6 Word preview & edit']
+        [6, zh ? '⑥ 交互预览编辑' : '6 Interactive preview & edit']
       ];
       const run = async () => {
         if (!form.project.trim()) { setErr(zh ? '请填写项目名称' : 'Enter project name'); return; }
@@ -867,7 +1001,7 @@ window.__ModuleLoader__.load({
                 h('span', null, zh ? ('已生成：' + (r0.name || '') + ' ｜ 专业：' + (r0.business || '通用') + ' ｜ 图 ' + ((r0.figures || []).length) + ' 张 ｜ 计算书 ' + ((r0.calc || []).length) + ' 项 ｜ 体检问题 ' + ((r0.issues || []).length) + ' 项（错误 ' + errs.length + '）') : (r0.name || ''))),
               h('div', { className: 'ewb-pa-actions', style: { marginTop: '8px' } },
                 r0.downloadUrl ? h('a', { className: 'ewb-pa-run', href: r0.downloadUrl, download: r0.name || '方案.docx', style: { textDecoration: 'none', display: 'inline-block' } }, zh ? '⬇ 下载 Word 方案' : 'Download Word') : null,
-                (r0.previewPath || r0.file) ? h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#0f766e', borderColor: '#0f766e' }, onClick: function () { setPvPath(r0.previewPath || r0.file); setPvModel(null); setPvEdits({}); setPvTableEdits({}); setPvInserts([]); setPvDeletes({}); setPvErr(''); setPvInfo(''); setStep(6); } }, zh ? '✎ 打开 Word 预览与交互编辑 →' : 'Word preview & edit') : null),
+                (r0.previewPath || r0.file) ? h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#0f766e', borderColor: '#0f766e' }, onClick: function () { setPvPath(r0.previewPath || r0.file); setPvModel(null); resetPvEdits(); setPvErr(''); setPvInfo(''); setStep(6); } }, zh ? '✎ 打开方案预览与交互编辑 →' : 'Plan preview & edit') : null),
               (r0.figures || []).length ? h('details', { className: 'ewb-pa-report', style: { marginTop: '8px' } },
                 h('summary', null, zh ? ('附图明细（' + r0.figures.length + ' 张）') : 'Figures'),
                 (r0.figures || []).map(function (f, i) {
@@ -964,7 +1098,7 @@ window.__ModuleLoader__.load({
             dl.file ? h('div', { className: 'ewb-pa-note' }, (zh ? '输出：' : 'Output: ') + dl.file) : null,
             dl.downloadUrl ? h('div', { style: { margin: '8px 0' } },
               h('a', { className: 'ewb-pa-run', href: dl.downloadUrl, download: dl.name || '方案.docx', style: { textDecoration: 'none', display: 'inline-block' } }, zh ? '下载生成的 Word 方案' : 'Download Word')) : null,
-            (dl.downloadUrl || dl.file) ? h('button', { type: 'button', className: 'ewb-pa-run', style: { marginLeft: '8px', background: '#0f766e', borderColor: '#0f766e' }, onClick: () => { setPvPath(dl.previewPath || dl.file || ''); setPvModel(null); setPvEdits({}); setPvTableEdits({}); setPvInserts([]); setPvDeletes({}); setPvErr(''); setPvInfo(''); setStep(6); } }, zh ? '✎ 打开 Word 预览与交互编辑 →' : 'Word preview & edit →') : null,
+            (dl.downloadUrl || dl.file) ? h('button', { type: 'button', className: 'ewb-pa-run', style: { marginLeft: '8px', background: '#0f766e', borderColor: '#0f766e' }, onClick: () => { setPvPath(dl.previewPath || dl.file || ''); setPvModel(null); resetPvEdits(); setPvErr(''); setPvInfo(''); setStep(6); } }, zh ? '✎ 打开方案预览与交互编辑 →' : 'Plan preview & edit →') : null,
             dl.format && dl.format.masterWarning ? h('div', { className: 'ewb-pa-err' }, dl.format.masterWarning) : null,
             dl.sha256 ? h('div', { className: 'ewb-pa-count' }, 'SHA256 ' + dl.sha256 + ' · ' + Math.round((dl.bytes || 0) / 1024) + ' KB') : null,
             dl.artifactsDir ? h('div', { className: 'ewb-pa-note' }, zh ? ('中间产物：' + dl.artifactsDir + '（可在本机目录查看）') : 'Artifacts') : null,
@@ -975,13 +1109,56 @@ window.__ModuleLoader__.load({
         const model = pvModel;
         const blocks = (model && model.blocks) || [];
         const counts = (model && model.counts) || {};
-        const dirtyN = Object.keys(pvEdits).length + Object.keys(pvTableEdits).length + pvInserts.filter((x) => String(x.text || '').trim()).length + Object.keys(pvDeletes).filter((k) => pvDeletes[k]).length;
+        const dirtyN = Object.keys(pvEdits).length + Object.keys(pvTableEdits).length + Object.keys(pvStyleEdits).length + pvTableOps.length + pvInserts.filter((x) => String(x.text || '').trim()).length + Object.keys(pvDeletes).filter((k) => pvDeletes[k]).length;
         const docLink = (model && model.downloadUrl) || (dl && dl.downloadUrl) || '';
         const docName = (model && model.name) || (dl && dl.name) || '方案.docx';
-        const addInsert = (after) => setPvInserts((list) => list.concat([{ after: after, text: '' }]));
-        const updInsert = (idx, text) => setPvInserts((list) => list.map((x, i) => i === idx ? Object.assign({}, x, { text: text }) : x));
-        const remInsert = (idx) => setPvInserts((list) => list.filter((x, i) => i !== idx));
-        const toggleDelete = (bid) => setPvDeletes((m) => { const n = Object.assign({}, m); if (n[bid]) delete n[bid]; else n[bid] = true; return n; });
+        const baseTypeOf = (b) => {
+          if (b.type === 'h1' || b.type === 'h2' || b.type === 'h3') return b.type;
+          if (b.role === 'caption') return 'caption';
+          return 'p';
+        };
+        const styleCls = (typ) => (typ === 'caption' ? 'cap' : (typ === 'h1' || typ === 'h2' || typ === 'h3' ? typ : 'p'));
+        const styleOpts = [['p', zh ? '正文' : 'Body'], ['h1', zh ? '一级标题' : 'H1'], ['h2', zh ? '二级标题' : 'H2'], ['h3', zh ? '三级标题' : 'H3'], ['caption', zh ? '图题/表题' : 'Caption']];
+        const addInsert = (after, style) => { syncLivePv(); setPvInserts((list) => list.concat([{ after: after, text: '', style: style || 'p' }])); };
+        const updInsert = (idx, patch) => setPvInserts((list) => list.map((x, i) => i === idx ? Object.assign({}, x, patch) : x));
+        const remInsert = (idx) => { syncLivePv(); setPvInserts((list) => list.filter((x, i) => i !== idx)); };
+        const toggleDelete = (bid) => { syncLivePv(); setPvDeletes((m) => { const n = Object.assign({}, m); if (n[bid]) delete n[bid]; else n[bid] = true; return n; }); };
+        const setBlockStyle = (b, typ) => { syncLivePv(); setPvStyleEdits((m) => { const n = Object.assign({}, m); if (typ === baseTypeOf(b)) delete n[b.bid]; else n[b.bid] = typ; return n; }); };
+        const tableAdds = (bid) => (pvTableOps || []).filter((op) => op.b === bid && op.op === 'addRow').length;
+        const tableDels = (bid) => (pvTableOps || []).filter((op) => op.b === bid && op.op === 'delRow').length;
+        const dropRowEdits = (bid, rowIdx) => setPvTableEdits((m) => {
+          const n = Object.assign({}, m);
+          Object.keys(n).forEach((k) => { const q = k.split(':'); if (Number(q[0]) === bid && Number(q[1]) === rowIdx) delete n[k]; });
+          return n;
+        });
+        const addTableRow = (bid) => { syncLivePv(); setPvTableOps((list) => list.concat([{ b: bid, op: 'addRow' }])); };
+        const delTableRow = (bid, origN) => {
+          syncLivePv();
+          const list = pvTableOps || [];
+          const adds = tableAdds(bid);
+          if (adds > 0) {
+            for (let i = list.length - 1; i >= 0; i--) {
+              if (list[i].b === bid && list[i].op === 'addRow') {
+                dropRowEdits(bid, origN + adds - 1);
+                setPvTableOps(list.slice(0, i).concat(list.slice(i + 1)));
+                return;
+              }
+            }
+          }
+          const dels = tableDels(bid);
+          if (origN - dels <= 1) { setPvInfo('表格至少保留 1 行，不能再删'); return; }
+          const r = origN - 1 - dels;
+          dropRowEdits(bid, r);
+          setPvTableOps(list.concat([{ b: bid, op: 'delRow', r: r }]));
+        };
+        const jumpTo = (bid) => {
+          setPvActiveBid(bid);
+          try { const el = document.getElementById('wpv-' + bid); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        };
+        const outline = blocks.filter((b) => b.type === 'h1' || b.type === 'h2').map((b) => ({
+          bid: b.bid, level: b.type,
+          text: String(pvEdits[b.bid] != null ? pvEdits[b.bid] : (b.text || '')).replace(/\s+/g, ' ').trim() || ('标题 #' + b.bid)
+        }));
         const blkEls = [];
         blocks.forEach((b) => {
           if (b.type === 'image') {
@@ -992,43 +1169,91 @@ window.__ModuleLoader__.load({
           }
           if (b.type === 'table') {
             const rows = b.rows || [];
-            blkEls.push(h('div', { key: 'b' + b.bid, className: 'wpv-tblwrap' },
+            const origN = rows.length;
+            const cols = b.cols || (rows[0] ? rows[0].length : 0);
+            const addN = tableAdds(b.bid);
+            const delN = tableDels(b.bid);
+            const keepN = Math.max(1, origN - delN);
+            const rowIdx = [];
+            for (let r = 0; r < keepN; r++) rowIdx.push(r);
+            for (let r = 0; r < addN; r++) rowIdx.push(origN + r);
+            blkEls.push(h('div', { key: 'b' + b.bid, className: 'wpv-tblwrap', id: 'wpv-' + b.bid },
+              h('div', { className: 'wpv-tblbar' },
+                h('span', { className: 'wpv-tblname' }, '表 #' + b.bid),
+                h('button', { type: 'button', className: 'wpv-tblbtn', onClick: () => addTableRow(b.bid), title: '在表格末尾增加一行' }, zh ? '＋ 增加行' : '+ Row'),
+                h('button', { type: 'button', className: 'wpv-tblbtn', onClick: () => delTableRow(b.bid, origN), title: '删除表格末尾一行' }, zh ? '－ 删除末行' : '- Last row'),
+                h('span', { className: 'wpv-tblinfo' }, (zh ? ('原 ' + origN + ' 行') : (origN + ' rows')) + (addN ? (zh ? (' · 新增 ' + addN + ' 行') : (' · +' + addN)) : '') + (delN ? (zh ? (' · 删除 ' + delN + ' 行') : (' · -' + delN)) : ''))),
               h('table', { className: 'wpv-tbl' },
-                h('tbody', null, rows.map((row, r) => h('tr', { key: r }, row.map((cell, c) => {
+                h('tbody', null, rowIdx.map((r, ri) => h('tr', { key: 'r' + r + '-' + ri, className: ri < keepN ? '' : 'wpv-tr-new' }, (cols ? Array.from({ length: cols }) : (rows[r] || [])).map((_, c) => {
                   const k = b.bid + ':' + r + ':' + c;
-                  const val = pvTableEdits[k] != null ? pvTableEdits[k] : cell;
-                  return h('td', { key: c, className: 'wpv-td' + (pvTableEdits[k] != null ? ' is-dirty' : ''), contentEditable: true, suppressContentEditableWarning: true,
-                    onBlur: (e) => { const tx = String(e.currentTarget.innerText || '').replace(/\n+$/g, ''); setPvTableEdits((m) => { const n = Object.assign({}, m); if (tx === cell) delete n[k]; else n[k] = tx; return n; }); } }, val);
+                  const origCell = r < origN && rows[r] && rows[r][c] != null ? rows[r][c] : '';
+                  const dirtyCell = pvTableEdits[k] != null;
+                  const val = dirtyCell ? pvTableEdits[k] : origCell;
+                  return h('td', { key: k + (dirtyCell ? ':d' : ':o'), className: 'wpv-td' + (dirtyCell ? ' is-dirty' : ''), contentEditable: true, suppressContentEditableWarning: true,
+                    'data-key': k, 'data-orig': origCell,
+                    onInput: (e) => { try { e.currentTarget.classList.add('is-dirty'); } catch (_e) {} },
+                    onBlur: (e) => { const tx = String(e.currentTarget.innerText || '').replace(/\n+$/g, ''); setPvTableEdits((m) => { const n = Object.assign({}, m); if (tx === origCell) delete n[k]; else n[k] = tx; return n; }); } }, val);
                 }))))),
-              h('div', { className: 'wpv-meta' }, '表 #' + b.bid + ' · ' + rows.length + ' 行 × ' + (b.cols || 0) + ' 列 · 点击单元格直接改字')));
+              h('div', { className: 'wpv-meta' }, '表 #' + b.bid + ' · ' + origN + ' 行 × ' + cols + ' 列 · 点击单元格直接改字；可在表尾增删行')));
             return;
           }
           const del = !!pvDeletes[b.bid];
+          const orig = b.text || '';
+          const dirty = pvEdits[b.bid] != null;
+          const val = dirty ? pvEdits[b.bid] : orig;
+          const baseTyp = baseTypeOf(b);
+          const effTyp = pvStyleEdits[b.bid] || baseTyp;
           const insList = pvInserts.map((it, i) => ({ it: it, i: i })).filter((x) => x.it.after === b.bid);
-          blkEls.push(h('div', { key: 'b' + b.bid, className: 'wpv-row' + (del ? ' is-del' : '') },
-            h('div', { className: 'wpv-blk wpv-' + b.type + (b.role === 'caption' ? ' wpv-cap' : '') + (pvEdits[b.bid] != null ? ' is-dirty' : ''),
+          blkEls.push(h('div', { key: 'b' + b.bid, id: 'wpv-' + b.bid, className: 'wpv-row' + (del ? ' is-del' : '') + (pvActiveBid === b.bid ? ' is-active' : '') },
+            h('div', { key: 'blk-' + b.bid + '-' + (dirty ? 'd' : 'o') + '-' + effTyp, className: 'wpv-blk wpv-' + styleCls(effTyp) + (dirty || pvStyleEdits[b.bid] ? ' is-dirty' : ''),
               contentEditable: true, suppressContentEditableWarning: true,
-              title: '块 #' + b.bid + ' · 样式 ' + (b.style || ''),
-              onBlur: (e) => { const tx = String(e.currentTarget.innerText || '').replace(/\n+$/g, ''); const orig = b.text || ''; setPvEdits((m) => { const n = Object.assign({}, m); if (tx === orig) delete n[b.bid]; else n[b.bid] = tx; return n; }); } }, b.text || ''),
+              'data-bid': b.bid, 'data-orig': orig,
+              title: zh ? ('块 #' + b.bid + ' · 样式 ' + (b.style || '')) : ('Block #' + b.bid + ' · ' + (b.style || '')),
+              onInput: (e) => { try { e.currentTarget.classList.add('is-dirty'); } catch (_e) {} },
+              onBlur: (e) => { const tx = String(e.currentTarget.innerText || '').replace(/\n+$/g, ''); setPvEdits((m) => { const n = Object.assign({}, m); if (tx === orig) delete n[b.bid]; else n[b.bid] = tx; return n; }); } }, val),
             h('span', { className: 'wpv-tools' },
-              h('button', { type: 'button', className: 'wpv-tool', title: '在该段落后插入新段落', onClick: () => addInsert(b.bid) }, '＋'),
-              h('button', { type: 'button', className: 'wpv-tool', title: del ? '恢复该段' : '删除该段（保存后生效）', onClick: () => toggleDelete(b.bid) }, del ? '↺' : '×'))));
+              h('select', { className: 'wpv-style', title: zh ? '切换段落样式' : 'Block style', value: effTyp, onChange: (e) => setBlockStyle(b, e.target.value) },
+                styleOpts.map(([v, l]) => h('option', { key: v, value: v }, l))),
+              h('button', { type: 'button', className: 'wpv-tool', title: zh ? '在该段落后插入新段落' : 'Insert after', onClick: () => addInsert(b.bid, 'p') }, '＋'),
+              h('button', { type: 'button', className: 'wpv-tool', title: del ? (zh ? '恢复该段' : 'Restore') : (zh ? '删除该段（保存后生效）' : 'Delete'), onClick: () => toggleDelete(b.bid) }, del ? '↺' : '×'))));
           insList.forEach((x) => {
+            const iTyp = x.it.style || 'p';
             blkEls.push(h('div', { key: 'ins' + x.i, className: 'wpv-row wpv-newrow' },
-              h('div', { className: 'wpv-newtag' }, '新增段落'),
-              h('div', { className: 'wpv-blk wpv-p wpv-ins-blk', contentEditable: true, suppressContentEditableWarning: true,
-                'data-ph': '输入新增段落内容，点击其它位置生效…',
-                onBlur: (e) => updInsert(x.i, String(e.currentTarget.innerText || '').replace(/\n+$/g, '')) }, x.it.text || ''),
-              h('span', { className: 'wpv-tools' }, h('button', { type: 'button', className: 'wpv-tool', onClick: () => remInsert(x.i), title: '取消新增' }, '×'))));
+              h('div', { className: 'wpv-newtag' }, zh ? '新增' : 'NEW'),
+              h('div', { key: 'insblk-' + x.i + '-' + iTyp, className: 'wpv-blk wpv-' + styleCls(iTyp) + ' wpv-ins-blk', contentEditable: true, suppressContentEditableWarning: true,
+                'data-ins': x.i, 'data-orig': x.it.text || '',
+                'data-ph': zh ? '输入新增段落内容，点击其它位置生效…' : 'Type new paragraph…',
+                onBlur: (e) => updInsert(x.i, { text: String(e.currentTarget.innerText || '').replace(/\n+$/g, '') }) }, x.it.text || ''),
+              h('span', { className: 'wpv-tools' },
+                h('select', { className: 'wpv-style', title: zh ? '新增段落样式' : 'New block style', value: iTyp, onChange: (e) => updInsert(x.i, { style: e.target.value }) },
+                  styleOpts.map(([v, l]) => h('option', { key: v, value: v }, l))),
+                h('button', { type: 'button', className: 'wpv-tool', onClick: () => remInsert(x.i), title: zh ? '取消新增' : 'Remove' }, '×'))));
           });
         });
         const pvCss = [
-          '.wpv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;font-family:sans-serif}',
+          '.wpv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-family:sans-serif}',
           '.wpv-bar .wpv-stat{font-size:12px;color:#475569}',
           '.wpv-bar .wpv-dirty{font-size:12px;color:#b45309;font-weight:700}',
+          '.wpv-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}',
+          '.wpv-outline{position:sticky;top:8px;max-height:calc(100vh - 240px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 8px;font-family:sans-serif}',
+          '.wpv-out-title{font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;padding:0 4px}',
+          '.wpv-out{display:block;width:100%;text-align:left;border:0;background:transparent;padding:4px 6px;border-radius:5px;font-size:12px;line-height:1.45;color:#475569;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+          '.wpv-out:hover{background:#f1f5f9;color:#1d4ed8}',
+          '.wpv-out.is-on{background:#eff6ff;color:#1d4ed8;font-weight:700}',
+          '.wpv-out.lv2{padding-left:18px;font-size:11px;color:#64748b}',
+          '.wpv-outstat{margin-top:8px;padding:6px 4px 0;border-top:1px dashed #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.5}',
+          '.wpv-mainpane{min-width:0}',
+          '.wpv-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;font-family:sans-serif}',
+          '.wpv-toolbar .wpv-find{display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
+          '.wpv-toolbar input{height:28px;padding:0 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;width:128px;box-sizing:border-box;background:#fff}',
+          '.wpv-toolbar .wpv-tbtn{padding:5px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;cursor:pointer}',
+          '.wpv-toolbar .wpv-tbtn:hover{border-color:#3b82f6;color:#1d4ed8}',
+          '.wpv-toolbar .wpv-tbtn.pri{background:#2563eb;border-color:#2563eb;color:#fff}',
+          '.wpv-hint{font-size:11px;color:#64748b}',
           '.wpv-paper{background:#fff;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 2px 10px rgba(15,23,42,.08);padding:32px 40px;max-width:920px;margin:0 auto;color:#111;font-family:"SimSun","宋体",serif;font-size:14px;line-height:1.85}',
-          '.wpv-row{position:relative;display:flex;align-items:flex-start;border-radius:4px;padding:0 26px 0 4px}',
+          '.wpv-row{position:relative;display:flex;align-items:flex-start;border-radius:4px;padding:0 74px 0 4px;scroll-margin-top:80px}',
           '.wpv-row:hover{background:#f8fafc}',
+          '.wpv-row.is-active{background:#eff6ff;outline:1px solid #bfdbfe}',
           '.wpv-row.is-del .wpv-blk{opacity:.35;text-decoration:line-through}',
           '.wpv-blk{flex:1;min-height:1.4em;outline:none;white-space:pre-wrap;word-break:break-word;padding:2px 4px;border-radius:4px;cursor:text}',
           '.wpv-blk:focus,.wpv-td:focus{background:#eff6ff;box-shadow:0 0 0 2px #bfdbfe}',
@@ -1039,41 +1264,73 @@ window.__ModuleLoader__.load({
           '.wpv-p{text-indent:2em;text-align:justify}',
           '.wpv-cap{text-align:center;font-size:12px;font-weight:700;color:#1e293b;text-indent:0}',
           '.wpv-toc{color:#64748b;font-size:12px;text-indent:0}',
-          '.wpv-tools{position:absolute;right:0;top:2px;display:none;gap:2px}',
-          '.wpv-row:hover .wpv-tools{display:flex}',
+          '.wpv-tools{position:absolute;right:0;top:2px;display:none;gap:2px;align-items:center;background:#fff;border-radius:5px;padding:1px 2px;box-shadow:0 1px 4px rgba(15,23,42,.12)}',
+          '.wpv-row:hover .wpv-tools,.wpv-row:focus-within .wpv-tools{display:flex}',
+          '.wpv-style{height:20px;max-width:70px;font-size:10px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#475569;padding:0 1px;font-family:sans-serif}',
           '.wpv-tool{width:20px;height:20px;line-height:18px;padding:0;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#475569;font-size:12px;cursor:pointer}',
           '.wpv-tool:hover{border-color:#3b82f6;color:#2563eb}',
-          '.wpv-newrow{background:#f0fdf4;border-left:3px solid #22c55e}',
+          '.wpv-newrow{background:#f0fdf4;border-left:3px solid #22c55e;padding-left:14px}',
           '.wpv-newtag{position:absolute;left:2px;top:4px;font-size:10px;color:#15803d;font-family:sans-serif;writing-mode:vertical-rl;letter-spacing:1px}',
           '.wpv-ins-blk:empty:before{content:attr(data-ph);color:#94a3b8}',
           '.wpv-figwrap{text-align:center;margin:12px 0}',
           '.wpv-img{max-width:100%;border:1px solid #e2e8f0;background:#fff}',
-          '.wpv-tblwrap{overflow-x:auto;margin:10px 0}',
+          '.wpv-tblwrap{overflow-x:auto;margin:10px 0;scroll-margin-top:80px}',
+          '.wpv-tblbar{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-family:sans-serif}',
+          '.wpv-tblname{font-size:11px;color:#64748b}',
+          '.wpv-tblbtn{font-size:11px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#334155;cursor:pointer}',
+          '.wpv-tblbtn:hover{border-color:#3b82f6;color:#1d4ed8}',
+          '.wpv-tblinfo{font-size:11px;color:#94a3b8}',
           '.wpv-tbl{border-collapse:collapse;width:100%;font-size:12px}',
           '.wpv-tbl td{border:1px solid #333;padding:4px 6px;vertical-align:middle;min-width:36px;outline:none;white-space:pre-wrap;word-break:break-word;cursor:text}',
           '.wpv-tbl tr:first-child td{background:#f1f5f9;font-weight:700;text-align:center}',
+          '.wpv-tbl tr.wpv-tr-new td{background:#f0fdf4}',
           '.wpv-meta{font-size:11px;color:#94a3b8;font-family:sans-serif;text-align:right;margin-top:2px}',
-          '.wpv-empty{padding:40px;text-align:center;color:#64748b}'
+          '.wpv-audit{margin-bottom:8px;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-size:12px;color:#334155;line-height:1.7}',
+          '.wpv-audit.ok{border-left:3px solid #16a34a}',
+          '.wpv-audit.bad{border-left:3px solid #dc2626}',
+          '.wpv-empty{padding:40px;text-align:center;color:#64748b}',
+          '@media(max-width:1100px){.wpv-layout{grid-template-columns:1fr}.wpv-outline{position:static;max-height:180px}}'
         ].join('\n');
         body = h('div', null,
           h('style', null, pvCss),
           h('div', { className: 'ewb-pa-head' },
-            h('h3', null, zh ? '第 6 页：Word 预览与交互编辑' : '6 Word preview & interactive edit'),
-            h('p', { className: 'ewb-pa-sub' }, zh ? '按 A4 版式还原生成的 Word：标题/正文/表格均可直接点击改字；悬停段落可插入或删除段落；保存时按原 Word 样式回写并生成新版本文件（不覆盖原件）。' : 'A4-faithful preview; click text or cells to edit; save writes a new version keeping styles.')),
+            h('h3', null, zh ? '第 6 页：方案预览 · 交互编制' : '6 Plan preview & interactive editing'),
+            h('p', { className: 'ewb-pa-sub' }, zh ? '这里不只是静态预览：可按章节导航，直接改标题/正文/表格，改段落样式、增删段落、在表尾增删行、全文查找替换；所有修改先记为草稿，保存时按原 Word 样式回写并生成新版本（不覆盖原件），可一键重新体检。' : 'Interactive editor: edit text, tables, styles, insert/delete paragraphs and rows; save as a new Word version and re-audit.')),
           h('div', { className: 'ewb-pa-actions', style: { marginBottom: '10px' } },
             h('button', { type: 'button', className: 'ewb-pa-run', style: { background: 'var(--glass)', color: 'var(--ink)' }, onClick: () => setStep(5) }, zh ? '← 返回交付看板' : 'Back'),
             h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#fff', color: '#334155', border: '1px solid #e2e8f0' }, disabled: pvBusy, onClick: () => { setPvModel(null); loadPreview(pvPath || (dl && (dl.previewPath || dl.file)) || ''); } }, pvBusy ? (zh ? '加载中…' : 'Loading…') : (zh ? '↻ 重新加载' : 'Reload')),
-            h('button', { type: 'button', className: 'ewb-pa-run', onClick: () => savePreview(), disabled: pvBusy || !model }, pvBusy ? (zh ? '保存中…' : 'Saving…') : (zh ? '💾 保存修改并生成新 Word' : 'Save as new Word')),
-            h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#fff', color: '#334155', border: '1px solid #e2e8f0' }, disabled: !dirtyN, onClick: () => { setPvEdits({}); setPvTableEdits({}); setPvInserts([]); setPvDeletes({}); setPvInfo('已撤销未保存修改'); } }, zh ? '撤销未保存修改' : 'Reset edits'),
+            h('button', { type: 'button', className: 'ewb-pa-run', onClick: () => savePreview(false), disabled: pvBusy || !model }, pvBusy ? (zh ? '保存中…' : 'Saving…') : (zh ? '💾 保存修改并生成新 Word' : 'Save as new Word')),
+            h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#0f766e', borderColor: '#0f766e' }, onClick: () => savePreview(true), disabled: pvBusy || !model }, zh ? '💾 保存并重新体检' : 'Save & re-audit'),
+            h('button', { type: 'button', className: 'ewb-pa-run', style: { background: '#fff', color: '#334155', border: '1px solid #e2e8f0' }, disabled: !dirtyN || pvBusy, onClick: () => { resetPvEdits(); setPvInfo('已撤销未保存修改'); } }, zh ? '撤销未保存修改' : 'Reset edits'),
             docLink ? h('a', { className: 'ewb-pa-run', href: docLink, download: docName, style: { textDecoration: 'none', display: 'inline-block', background: '#0f766e', borderColor: '#0f766e' } }, zh ? '⬇ 下载当前 Word' : 'Download Word') : null),
           pvErr ? h('div', { className: 'ewb-pa-err', style: { marginBottom: '8px' } }, pvErr) : null,
           pvInfo ? h('div', { className: 'ewb-pa-result', style: { marginBottom: '8px', padding: '8px 12px' } }, pvInfo) : null,
+          pvAudit ? h('div', { className: 'wpv-audit ' + (pvAudit.ok === false ? 'bad' : (pvAudit.releasable ? 'ok' : 'bad')) },
+            pvAudit.ok === false ? (zh ? ('体检失败：' + (pvAudit.error || '未知错误')) : ('Audit failed: ' + (pvAudit.error || 'unknown'))) :
+              h('span', null, zh
+                ? ('保存后体检结论：' + (pvAudit.releasable ? '可报审' : '存在 P0 阻断') + '（通过 ' + (pvAudit.passed || 0) + ' / ' + ((pvAudit.passed || 0) + (pvAudit.failed || 0)) + '，P0 阻断 ' + (pvAudit.blocking || 0) + '）')
+                : ('Audit: ' + (pvAudit.releasable ? 'releasable' : 'blocked') + ' (' + (pvAudit.passed || 0) + '/' + ((pvAudit.passed || 0) + (pvAudit.failed || 0)) + ')')),
+            pvAudit.ok !== false && (pvAudit.checks || []).filter((c) => !c.pass).slice(0, 8).map((c, i) => h('div', { key: i, style: { color: c.level === 'P0' ? '#b91c1c' : '#b45309', fontSize: '11px' } },
+              (c.level || '') + ' · ' + (c.label || '') + ' · ' + (c.detail || '')))) : null,
           model ? h('div', { className: 'wpv-bar' },
             h('span', { className: 'wpv-stat' }, '文件：' + docName + '（' + (pvPath || model.relPath || '') + '）'),
             h('span', { className: 'wpv-stat' }, '标题 ' + (counts.headings || 0) + ' · 段落 ' + (counts.paras || 0) + ' · 表格 ' + (counts.tables || 0) + ' · 图片 ' + (counts.images || 0) + ' · ' + (counts.chars || 0) + ' 字'),
             dirtyN ? h('span', { className: 'wpv-dirty' }, '未保存修改 ' + dirtyN + ' 处') : h('span', { className: 'wpv-stat' }, '暂无修改')) : null,
-          model ? h('div', { className: 'wpv-paper' }, blkEls.length ? blkEls : h('div', { className: 'wpv-empty' }, zh ? '文档为空' : 'Empty'))
-            : (pvBusy ? h('div', { className: 'ewb-empty' }, zh ? '正在加载 Word 预览…' : 'Loading…') : h('div', { className: 'ewb-empty' }, zh ? '尚无已生成的 Word，请先在「看板与交付」执行流水线生成方案，再打开本页。' : 'No Word yet.')));
+          model ? h('div', { className: 'wpv-layout' },
+            h('aside', { className: 'wpv-outline' },
+              h('div', { className: 'wpv-out-title' }, zh ? '章节导航（点击跳转）' : 'Outline'),
+              outline.length ? outline.map((o, i) => h('button', { key: i, type: 'button', className: 'wpv-out' + (o.level === 'h2' ? ' lv2' : '') + (pvActiveBid === o.bid ? ' is-on' : ''), title: o.text, onClick: () => jumpTo(o.bid) }, o.text)) : h('div', { className: 'wpv-outstat' }, zh ? '未识别到标题层级' : 'No headings'),
+              h('div', { className: 'wpv-outstat' }, zh ? ('共 ' + blocks.length + ' 块 · 标题 ' + outline.length + ' 个') : (blocks.length + ' blocks'))),
+            h('div', { className: 'wpv-mainpane' },
+              h('div', { className: 'wpv-toolbar' },
+                h('button', { type: 'button', className: 'wpv-tbtn pri', disabled: !blocks.length, onClick: () => { if (blocks.length) addInsert(blocks[blocks.length - 1].bid, 'p'); } }, zh ? '＋ 文末新增段落' : '+ Paragraph at end'),
+                h('span', { className: 'wpv-find' },
+                  h('input', { placeholder: zh ? '查找内容' : 'Find', value: pvFind, onChange: (e) => setPvFind(e.target.value) }),
+                  h('input', { placeholder: zh ? '替换为（可留空）' : 'Replace with', value: pvReplace, onChange: (e) => setPvReplace(e.target.value) }),
+                  h('button', { type: 'button', className: 'wpv-tbtn', onClick: () => replaceAllInDoc() }, zh ? '全部替换' : 'Replace all')),
+                h('span', { className: 'wpv-hint' }, zh ? 'Ctrl+S 保存新版本；悬停段落右上角可改样式/插入/删除' : 'Ctrl+S saves; hover a block for style/insert/delete')),
+              h('div', { className: 'wpv-paper' }, blkEls.length ? blkEls : h('div', { className: 'wpv-empty' }, zh ? '文档为空' : 'Empty'))))
+            : (pvBusy ? h('div', { className: 'ewb-empty' }, zh ? '正在加载 Word 预览…' : 'Loading…') : h('div', { className: 'ewb-empty' }, zh ? '尚无已生成的 Word，请先在「看板与交付」执行流水线生成方案，再打开本页；或从右侧预览栏点「交互编辑」。' : 'No Word yet.')));
       }
       const lmNav = (label, target, isOn) => h('button', {
         type: 'button', className: 'lm-nav-item' + (isOn ? ' is-on' : ''),
@@ -1120,7 +1377,18 @@ window.__ModuleLoader__.load({
     function DesktopApp() {
       useLocaleTick();
       const lang = isZh(langOf()) ? 'zh' : 'en';
-      const [appStep, setAppStep] = useState(() => { try { var v = localStorage.getItem('ewb.compile.step'); if (v) { localStorage.removeItem('ewb.compile.step'); var n = parseInt(v, 10); if (n >= 1 && n <= 6) return n; } } catch (e) {} return 1; });
+      const initEdit = (function () {
+        try {
+          var sp = new URLSearchParams(location.search || '');
+          if (sp.get('edit') === '1' || sp.get('edit') === 'docx') return sp.get('path') || sp.get('file') || '';
+        } catch (e) {}
+        return '';
+      })();
+      const [appStep, setAppStep] = useState(() => {
+        if (initEdit) return 6;
+        try { var v = localStorage.getItem('ewb.compile.step'); if (v) { localStorage.removeItem('ewb.compile.step'); var n = parseInt(v, 10); if (n >= 1 && n <= 6) return n; } } catch (e) {}
+        return 1;
+      });
       return h('div', { className: 'ewb-root', style: { minHeight: '100%' } },
         h('style', null, String(CSS)),
         h('div', { className: 'ewb-page ewb-page-wide' },
@@ -1129,7 +1397,7 @@ window.__ModuleLoader__.load({
               h('h1', { className: 'ewb-title' }, '方案编制'))),
           h('div', { className: 'ewb-shell' },
             h('div', { className: 'ewb-main' },
-              h(MethodCompilePane, { lang: lang, step: appStep, setStep: setAppStep })))));
+              h(MethodCompilePane, { lang: lang, step: appStep, setStep: setAppStep, initialEditPath: initEdit })))));
     }
     return DesktopApp;
   }
