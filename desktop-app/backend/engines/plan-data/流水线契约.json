@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "name": "方案编制多Agent流水线契约",
+    "version": "1.0.0",
+    "date": "2026-12-23",
+    "flow": "图纸+方案名称 → 判级Agent → 章节子Agent(每章一人并行) → 汇总Agent → 审核Agent(不过退回) → 交付Agent",
+    "principle": "每个章节子Agent只选择本章的编制技能、按本章编制规则与对应空白模板填写；通用章节复用，专用章节按ABCD分级分叉；审核Agent按审核规则+审核技能独立把关"
+  },
+  "roles": [
+    {
+      "id": "intake",
+      "name": "图纸识别与判级Agent",
+      "short": "判级",
+      "order": 1,
+      "inputs": [
+        "设计图纸(DWG/DXF)",
+        "需要编制的方案名称"
+      ],
+      "skill_refs": [
+        "engineering-cad-reading",
+        "分级编制规则.json",
+        "模板索引.json"
+      ],
+      "outputs": [
+        "图纸直读字段台账(drawing_meta/params/geometry/materials/components/sections/conflicts)",
+        "A/B/C/D判级结论与依据",
+        "空白模板选择(AB→M20405/CD→9章+常用模板)",
+        "章节任务分配表与信息缺口清单"
+      ],
+      "gate": "判级依据必须落到 CSCEC8B-TQ-2025 3.3.1 + 建办质〔2018〕31号对应附件或行业附录；不确定标待核，从严定级"
+    },
+    {
+      "id": "chapters",
+      "name": "章节编制子Agent（每章一人，并行）",
+      "short": "章节",
+      "order": 2,
+      "inputs": [
+        "图纸直读字段台账",
+        "判级结论",
+        "所属章节的空白模板+编制规则+编制技能"
+      ],
+      "skill_refs": [
+        "章节空白模板.json#chN",
+        "章节编制规则.json#chN",
+        "章节编制技能.json#chN",
+        "分级空白模板.json#grade",
+        "分级编制规则.json#grade"
+      ],
+      "outputs": [
+        "本章正文+表格+图位",
+        "参数出处与信息缺口",
+        "本章自检结果"
+      ],
+      "gate": "只写本章、不碰其他章；图纸未含信息标「待项目提供」不自造；过本章 redlines 才提交"
+    },
+    {
+      "id": "merge",
+      "name": "汇总Agent",
+      "short": "汇总",
+      "order": 3,
+      "inputs": [
+        "全部章节子Agent成稿",
+        "图纸直读字段台账",
+        "判级结论"
+      ],
+      "skill_refs": [
+        "engineering-plan-docx",
+        "版式规范.json",
+        "plan_format.py",
+        "plan_compile.py"
+      ],
+      "outputs": [
+        "完整方案(.docx)",
+        "封面/修订记录/目录/合规体检报告",
+        "参数一致性与引用对照表"
+      ],
+      "gate": "章节编号连续、工序链与进度表一致、参数全局唯一；不得改子Agent结论只做拼装与版式统一"
+    },
+    {
+      "id": "audit",
+      "name": "审核Agent",
+      "short": "审核",
+      "order": 4,
+      "inputs": [
+        "完整方案",
+        "审核规则.json",
+        "审核技能.json"
+      ],
+      "skill_refs": [
+        "审核技能.json",
+        "审核规则.json",
+        "engineering-review",
+        "方案审核体检.py",
+        "审核判定_验算.py"
+      ],
+      "outputs": [
+        "体检报告+问题清单(P0~P3)+门禁结论(批准/有条件批准/拒绝报审)"
+      ],
+      "gate": "P0/P1 未清 → 退回整改重审；结论必须明确，不得「基本可以」"
+    },
+    {
+      "id": "delivery",
+      "name": "交付Agent",
+      "short": "交付",
+      "order": 5,
+      "inputs": [
+        "审核批准的完整方案",
+        "问题清单闭环记录"
+      ],
+      "skill_refs": [
+        "engineering-delivery-gate",
+        "engineering-verification"
+      ],
+      "outputs": [
+        "最终方案文件+交付说明(SHA256/字节数/归档路径/视觉检查边界)"
+      ],
+      "gate": "审核结论=批准 且 文件可打开 且 指纹已记录"
+    }
+  ],
+  "shared_context": [
+    "图纸直读字段台账(7字段)",
+    "判级结论与分级规则",
+    "唯一进度/资源基准(缺则列待项目提供)",
+    "参数出处与冲突台账"
+  ],
+  "asset_index": {
+    "blank_templates": [
+      "章节空白模板.json(ch1~ch11)",
+      "分级空白模板.json(A/B/C/D)",
+      "模板索引.json",
+      "常用方案模板.json",
+      "CD类通用方案模板.md"
+    ],
+    "compile_rules": [
+      "章节编制规则.json(ch1~ch11)",
+      "分级编制规则.json(A/B/C/D)",
+      "编制规则.json",
+      "版式规范.json"
+    ],
+    "compile_skills": [
+      "章节编制技能.json(ch1~ch11)",
+      "分级编制技能.json(A/B/C/D)"
+    ],
+    "audit_rules": [
+      "审核规则.json(R-01~R-14 + 12结构体检 + 8内容审查 + 分级门禁)"
+    ],
+    "audit_skills": [
+      "审核技能.json(8步SOP + 工具表 + 验收标准)"
+    ]
+  },
+  "feedback_loop": "审核Agent 拒绝报审/有条件批准 → 按问题清单定位回退对应章节子Agent整改 → 汇总Agent重新合稿 → 审核Agent复核，直到 can_submit=true"
+}

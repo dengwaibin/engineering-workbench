@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sqlite3
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -145,15 +146,29 @@ def _http_json(url, timeout=6, method='GET', body=None, token=None):
         raise
 
 
+_RAW_BLOCKED_UNTIL = 0.0
+
+
 def _http_text(url, timeout=8):
+    global _RAW_BLOCKED_UNTIL
+    api_url = _github_api_url(url)
+    # raw.githubusercontent.com 在本机网络可能被重置：一次失败后 10 分钟内直接走 Contents API，
+    # 避免同步每篇文档都白等一次超时。
+    if api_url and time.time() < _RAW_BLOCKED_UNTIL:
+        req2 = urllib.request.Request(api_url, headers={
+            'User-Agent': 'EngineeringWorkbenchDesktop/1.0',
+            'Accept': 'application/vnd.github.raw',
+        })
+        with urllib.request.urlopen(req2, timeout=timeout + 4) as r:
+            return r.read().decode('utf-8')
     req = urllib.request.Request(url, headers={'User-Agent': 'EngineeringWorkbenchDesktop/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode('utf-8')
     except Exception as first:
-        api_url = _github_api_url(url)
         if not api_url:
             raise
+        _RAW_BLOCKED_UNTIL = time.time() + 600
         req2 = urllib.request.Request(api_url, headers={
             'User-Agent': 'EngineeringWorkbenchDesktop/1.0',
             'Accept': 'application/vnd.github.raw',

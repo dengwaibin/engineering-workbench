@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "name": "方案审核规则库（多Agent审核Agent专用）",
+    "version": "1.0.0",
+    "date": "2026-12-23",
+    "derived_from": "编制规则.json v2.1.0 auditRules(14条) + engineering-review 技能（12项体检/8类内容/判定门禁）+ 版式规范.json v1.3.0 各章 redlines",
+    "conclusion_enum": [
+      "批准",
+      "有条件批准",
+      "拒绝报审"
+    ],
+    "gate": "can_submit: P0/P1 未清 或 关键缺口(I-01/I-05/I-08)未关 → 不可报审；结论不给「基本可以」"
+  },
+  "rules": [
+    {
+      "id": "R-01",
+      "level": "P1",
+      "cat": "规范年号",
+      "rule": "GB50300 应为 2013，不得标待核",
+      "checker": "spec_year",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-02",
+      "level": "P1",
+      "cat": "规范年号",
+      "rule": "GB50204 应为 2015，不得标待核",
+      "checker": "spec_year",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-03",
+      "level": "P1",
+      "cat": "规范年号",
+      "rule": "GB50210 应为 2018，不得标待核",
+      "checker": "spec_year",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-04",
+      "level": "P1",
+      "cat": "危大判据链",
+      "rule": "钢结构屋盖整体提升须先定超规模再定论证",
+      "checker": "danger_logic",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-05",
+      "level": "P1",
+      "cat": "危大判据链",
+      "rule": "高支模补搭设高度/跨度/荷载并按阈值判定",
+      "checker": "danger_logic",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-06",
+      "level": "P1",
+      "cat": "危大判据链",
+      "rule": "起重吊装补最大单件重量与吊装高度并按阈值判定",
+      "checker": "danger_logic",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-07",
+      "level": "P1",
+      "cat": "硬闸缺失",
+      "rule": "标高5.200/5.100/5.150须书面澄清并配'未澄清不得施工'",
+      "checker": "hard_gate",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-08",
+      "level": "P1",
+      "cat": "硬闸缺失",
+      "rule": "凹凸不规则13.6/13.8矛盾须书面澄清并配硬闸",
+      "checker": "hard_gate",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-09",
+      "level": "P2",
+      "cat": "依据口径",
+      "rule": "同一规范年号待核在1.2表与I-01两处口径须统一",
+      "checker": "basis_consistency",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-10",
+      "level": "P2",
+      "cat": "危大程序",
+      "rule": "危大四要件须写为开工前前置闸，非按进度落实",
+      "checker": "danger_program",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-11",
+      "level": "P3",
+      "cat": "编号体例",
+      "rule": "子节编号体例统一（X.Y），非强制",
+      "checker": "number_style",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-12",
+      "level": "P1",
+      "cat": "表格结构",
+      "rule": "数据行列数须与表头一致",
+      "checker": "table_grid",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-13",
+      "level": "P2",
+      "cat": "引用断链",
+      "rule": "见第X章/I-XX引用须落地定义",
+      "checker": "cross_ref",
+      "source": "编制规则.json auditRules"
+    },
+    {
+      "id": "R-14",
+      "level": "P1",
+      "cat": "章节连续",
+      "rule": "章节编号连续不跳号",
+      "checker": "chapter_seq",
+      "source": "编制规则.json auditRules"
+    }
+  ],
+  "structural_checks_12": [
+    {
+      "no": 1,
+      "name": "规模（段落/表格/图片/页数）",
+      "priority": "对比上次版本查文件被改过",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 2,
+      "name": "标题层级与跳级",
+      "priority": "编号体系崩坏、目录会乱",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 3,
+      "name": "表格 grid 列数 vs 每行 tc 数",
+      "priority": "tc>grid=表格损坏，Word打开错行；先修表格",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 4,
+      "name": "空壳小节（标题下0正文0表格）",
+      "priority": "P0：该章缺论证过程，其余审查暂缓",
+      "tool": "audit_plan.py / 方案审核体检.py"
+    },
+    {
+      "no": 5,
+      "name": "小节编号单调性",
+      "priority": "一 二 四 三 五乱序",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 6,
+      "name": "交叉引用断链",
+      "priority": "见X.Y是否存在该标题",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 7,
+      "name": "占位符（待核实/TBD/★/文件A/见附图）",
+      "priority": "内部用语未清理",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 8,
+      "name": "同一参数多套取值",
+      "priority": "体系性矛盾，整册统一后再审细节",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 9,
+      "name": "标准引用无年号",
+      "priority": "版本不明",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 10,
+      "name": "版本三处（现行版本/封面日期/修订记录末行）",
+      "priority": "三者不一致为常见退审原因",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 11,
+      "name": "危大四要件（交底三方签字/公告牌/总监签字/人员登记）",
+      "priority": "缺任一项程序未闭合",
+      "tool": "audit_plan.py"
+    },
+    {
+      "no": 12,
+      "name": "题注与 TOC 域",
+      "priority": "纯缓存目录 updateFields 无效，须脚本改写",
+      "tool": "audit_plan.py"
+    }
+  ],
+  "content_checks_8": [
+    {
+      "cat": "依据",
+      "check": "规范号/版本是否现行、是否与承包范围相干",
+      "example": "引用已废止标准；列不相关纯设计规范"
+    },
+    {
+      "cat": "规模匹配",
+      "check": "规范指标是否与项目实际规模对应",
+      "example": "场区0.9km导线套用国家一等4km指标"
+    },
+    {
+      "cat": "现状相符",
+      "check": "方案描述是否与现场实际状态一致",
+      "example": "主体已封顶还写预留孔投测"
+    },
+    {
+      "cat": "参数分栋/分段",
+      "check": "各单体不同参数是否分别列值",
+      "example": "4栋±0.000不同却只用一套通用表述"
+    },
+    {
+      "cat": "限差与判定",
+      "check": "是否给出量化限差、合格/超限判定、超限处置",
+      "example": "只说应复测，无限差值与超限流程"
+    },
+    {
+      "cat": "可操作性",
+      "check": "交叉作业现场能否做到",
+      "example": "装修现场全部要求二等水准"
+    },
+    {
+      "cat": "记录与报验",
+      "check": "是否有表式、分阶段报审清单",
+      "example": "验收合格后方可施工但无报验资料清单"
+    },
+    {
+      "cat": "风险源",
+      "check": "风险识别是否落到本项目具体部位",
+      "example": "通用风险条目，缺本项目特有作业风险"
+    }
+  ],
+  "grade_gates": {
+    "A": [
+      "11.1计算书非空壳且参数带图纸出处",
+      "2.2危大判据链闭合+专家论证意见逐条响应留痕",
+      "7.3特种作业证号/有效期齐或列缺口",
+      "8.4验收人员签字栏齐",
+      "危大四要件开工前齐备",
+      "1~4章与通用三件套一致",
+      "体检 P0/P1=0"
+    ],
+    "B": [
+      "危大判据链闭合且论证结论有判据支撑",
+      "11.1计算书按实际参数（按需）",
+      "8.4验收人员签字栏齐",
+      "危大四要件开工前齐备",
+      "体检 P0/P1=0"
+    ],
+    "C": [
+      "类型命中常用方案模板且章节裁剪一致",
+      "未触及危大阈值（触及则升B/A）",
+      "规范年号核准",
+      "体检 P0/P1=0"
+    ],
+    "D": [
+      "类型/通用兜底有据",
+      "确认不属危大",
+      "规范年号核准",
+      "体检 P0/P1=0"
+    ]
+  },
+  "hard_rules": [
+    {
+      "id": "K-1",
+      "name": "开工三问·定值参数",
+      "rule": "图纸附注/设计总说明的定值参数逐项抄录核对，同一部位多套值书面统一；未澄清不得施工"
+    },
+    {
+      "id": "K-2",
+      "name": "开工三问·施工范围",
+      "rule": "不属我方施工范围的章节列'不涉及'，不得无中生有补内容"
+    },
+    {
+      "id": "K-3",
+      "name": "开工三问·唯一基准",
+      "rule": "进度/劳动力/机械日期人数必须指向同一基准文件编号，禁多套取值"
+    },
+    {
+      "id": "K-4",
+      "name": "参数诚实",
+      "rule": "参数必须有图纸/规范出处，无出处标'待核'，禁空口估值"
+    },
+    {
+      "id": "K-5",
+      "name": "危大硬闸",
+      "rule": "危大判据链闭合前不得施工；四要件开工前齐备"
+    },
+    {
+      "id": "K-6",
+      "name": "一次成稿",
+      "rule": "改Word只 Document() 一次、save() 一次；表格加列同步tblGrid"
+    }
+  ],
+  "priority_order": [
+    "空壳小节 → 先判结构性缺陷，其余审查暂缓",
+    "表格 grid 损坏 → 先修表格",
+    "同一参数多套取值 → 整册统一后再审细节"
+  ],
+  "avoid_false_compliance": "「待实测/待复核」不得配「满足/✔」结论；判定列改「待核定」并配「确认前不得施工/搭设」硬闸"
+}
