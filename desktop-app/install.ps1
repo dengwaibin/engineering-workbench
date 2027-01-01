@@ -46,11 +46,12 @@ Get-ChildItem -LiteralPath $src -Force | ForEach-Object {
 }
 Write-Host "程序文件已复制。"
 # 不复制开发机上的运行态数据/测试配置，保证新安装是干净实例
-foreach ($rel in @('data\knowledge-hub', 'data\output', 'data\plan-ledger', 'data\state.json')) {
+foreach ($rel in @('data\knowledge-hub', 'data\doc-data', 'data\output', 'data\plan-ledger', 'data\state.json')) {
   $p = Join-Path $InstallDir $rel
   if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue }
 }
 New-Item -ItemType Directory -Path (Join-Path $InstallDir 'data\knowledge-hub') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $InstallDir 'data\doc-data') -Force | Out-Null
 
 # 3) 安装 Python 依赖
 if (-not $SkipDeps) {

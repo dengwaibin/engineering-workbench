@@ -46,3 +46,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# 用户工程资料（项目台账/文档数据），安装器会创建空白目录
+desktop-app/data/doc-data/
