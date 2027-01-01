@@ -11,7 +11,15 @@
 
 ## 🚀 桌面端开源插件（desktop-app）
 
-本仓库同时包含可独立安装的 **「工程管理工作台」桌面端开源插件**：方案编制、方案审核、进度计划、资料编制、方案台账与**共享知识库**。其他同事可直接克隆安装：
+本仓库同时包含可独立安装的 **「工程管理工作台」桌面端开源插件**：方案编制、方案审核、进度计划、资料编制、方案台账与**共享知识库**。其他同事可直接安装：
+
+**方式一（推荐）：下载 [Release v1.0.0 压缩包](https://github.com/dengwaibin/engineering-workbench/releases/download/v1.0.0/engineering-workbench-desktop-app-v1.0.0.zip)**，解压后运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+**方式二：克隆仓库安装**
 
 ```powershell
 git clone https://github.com/dengwaibin/engineering-workbench.git
@@ -19,6 +27,7 @@ cd engineering-workbench\desktop-app
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
+- 发布页：[Releases v1.0.0](https://github.com/dengwaibin/engineering-workbench/releases/tag/v1.0.0)
 - 安装说明：[desktop-app/README.md](desktop-app/README.md)
 - 共享知识库：默认读取本仓库 `desktop-app/shared-kb/` 公共镜像（所有安装者共享同一份知识）；团队可部署 `desktop-app/shared-kb-server/` 后在线发布与同步。
 - 插件清单：[desktop-app/plugin.json](desktop-app/plugin.json)（入口 `server.py`，启动 `start.bat` / `start.sh`）。
