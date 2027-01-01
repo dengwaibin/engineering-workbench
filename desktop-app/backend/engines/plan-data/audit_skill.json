@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "name": "方案审核技能（审核Agent可直接执行）",
+    "version": "1.0.0",
+    "date": "2026-12-23",
+    "derived_from": "engineering-review/SKILL.md + 审核规则.json + 方案审核体检.py + 审核判定_验算.py + audit_plan.py",
+    "reviewer_role": "审核Agent：对汇总Agent交付的完整方案做全文核验，独立判断，不盲从脚本"
+  },
+  "goal": "先体检再审内容，按验收标准逐条核对，输出明确结论（批准/有条件批准/拒绝报审）与可执行整改清单，不通过不放行。",
+  "inputs": [
+    "汇总Agent交付的完整方案（.docx 或 .md）",
+    "设计图纸直读参数台账",
+    "判级结论与分级编制规则",
+    "审核规则.json",
+    "审核规则/审核技能"
+  ],
+  "tools": [
+    {
+      "name": "audit_plan.py",
+      "path": "C:/Users/dengw/.dsh/skills/engineering-review/scripts/audit_plan.py",
+      "for_type": "docx",
+      "cmd": "python -X utf8 audit_plan.py <方案.docx> --out _audit"
+    },
+    {
+      "name": "方案审核体检.py",
+      "path": "C:/Users/dengw/.dsh/skills/engineering-review/scripts/方案审核体检.py",
+      "for_type": "md",
+      "note": "纯标准库；18单测"
+    },
+    {
+      "name": "审核判定_验算.py",
+      "path": "C:/Users/dengw/.dsh/skills/engineering-review/scripts/审核判定_验算.py",
+      "for_type": "门禁",
+      "note": "can_submit/conclusion 纯函数；12单测"
+    },
+    {
+      "name": "方案合规体检.py",
+      "path": "E:/DeepSeek工作区/engineering-workbench/方案合规体检.py",
+      "for_type": "R-01~R-14"
+    }
+  ],
+  "steps": [
+    "① 第0步结构体检（必做）：docx 跑 audit_plan.py，md 跑 方案审核体检.py；按 12 项指标与判定优先级先排空壳/表格损坏/参数多套取值。",
+    "② 判级复核：核 分级编制规则.json 对应级别的章节与专项要件（A 必查计算书/论证响应/特种作业/验收签字；C/D 必查危大升级闸门）。",
+    "③ 逐条跑 审核规则.json 的 14 条 R 规则（spec_year/danger_logic/hard_gate/table_grid/cross_ref/chapter_seq 等）。",
+    "④ 八类内容审查：依据/规模匹配/现状相符/参数分栋分段/限差与判定/可操作性/记录与报验/风险源，全文核验，不只看改过区域。",
+    "⑤ 专项审查：安全类方案构造条款逐字对照规范原文（应/不应/强条）；计算书查空壳/编号/交叉引用/参数一致性/结论与算式/假合规硬闸。",
+    "⑥ 审核员独立判断：复核脚本命中，自定义并列标题等合理体例降级 P3 不强改；每条意见给定位（第X章 X.Y.Z / 表X.Y-1）+ 依据（标准号+条款）+ 结论 + 可直接替换的整改原文 + 责任人 + 时限。",
+    "⑦ 门禁判定：跑 审核判定_验算.py 的 can_submit 与 conclusion；P0/P1 未清或关键缺口未关 → 拒绝报审，退回汇总Agent/章节Agent整改后重审。",
+    "⑧ 通过后交付：记 SHA256 + 字节数 + 归档路径，写交付说明（视觉检查未完成如实写明，不冒充已核）。"
+  ],
+  "output": "体检报告(audit_report.md) + 审核意见书 + 问题清单(分级P0~P3含定位/依据/建议原文/责任时限) + 门禁结论 + 文件指纹",
+  "acceptance": [
+    "已跑体检且12项过目",
+    "14条R规则逐条有结论",
+    "每条意见有定位与依据",
+    "构造条款对照规范原文",
+    "假合规扫描0",
+    "can_submit=true 或明确拒绝",
+    "结论明确（批准/有条件批准/拒绝报审）"
+  ],
+  "redlines": [
+    "不预先假定通过",
+    "不盲从脚本机械判定",
+    "审一份方案不组多智能体",
+    "缺页/无指纹不交付"
+  ],
+  "source": "engineering-review 技能（12章实证）+ 审核规则.json"
+}

@@ -12,6 +12,30 @@ __pycache__/
 .dsh/
 _进化/
 nightly-reports/
+/knowledge-hub/
+/open-webui/
+/plan-ledger/
+/doc-data/
+/output/
+/doc-output/
+/doc-packs/
+/artifacts/
+/agent-compile/
+# 桌面端开源包的生成产物与运行数据
+desktop-app/web/
+desktop-app/*.html
+desktop-app/artifacts/
+desktop-app/shared-kb-data/
+desktop-app/data/knowledge-hub/
+desktop-app/data/output/
+desktop-app/data/artifacts/
+desktop-app/data/plan-ledger/
+desktop-app/data/state.json
+desktop-app/config.json
+desktop-app/srv.err
+desktop-app/srv.out
+desktop-app/**/__pycache__/
+desktop-app/**/*.pyc
 
 # 临时探针脚本
 _p9.cjs

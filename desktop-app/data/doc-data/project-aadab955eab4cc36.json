@@ -1,0 +1,168 @@
+{
+ "id": "aadab955eab4cc36",
+ "projectFields": {
+  "projectName": "测试工程",
+  "projectLocation": "",
+  "region": "广东",
+  "version": "GD-2024",
+  "buildUnit": "测试建设单位",
+  "constructUnit": "",
+  "supervisionUnit": "",
+  "surveyUnit": "",
+  "designUnit": "",
+  "projectManager": "",
+  "chiefSupervisor": "",
+  "structureType": "",
+  "area": "",
+  "startDate": "",
+  "endDate": "",
+  "permitNo": "",
+  "supervisionRegNo": ""
+ },
+ "packId": "GD-2024",
+ "region": "广东",
+ "version": "GD-2024",
+ "locked": true,
+ "structure": [],
+ "parts": [],
+ "forms": [
+  {
+   "formCode": "GD-C1-311",
+   "name": "项目经理和项目主要管理人员职务任命及授权签字通知书",
+   "officialPage": 77,
+   "pdfPage": 82,
+   "chapter": "第三章 施工管理和技术文件资料用表(C1类表)",
+   "rawHead": [
+    "77",
+    "第一节 施工项目管理文件资料通用表",
+    "项目经理和项目主要管理人员职务任命及授权签字通知书",
+    "GD-C1-311□□□"
+   ],
+   "category": "C1",
+   "noForm": false,
+   "paper": "A4",
+   "version": "2024",
+   "region": "GD",
+   "status": "已填",
+   "layout": "portrait",
+   "cells": [
+    {
+     "id": "projectName",
+     "label": "单位(子单位)工程名称",
+     "type": "projectField",
+     "key": "projectName",
+     "syncGroup": "project",
+     "value": "测试工程",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "buildUnit",
+     "label": "建设单位",
+     "type": "projectField",
+     "key": "buildUnit",
+     "syncGroup": "project",
+     "value": "测试建设单位",
+     "evidenceId": "projectField:buildUnit"
+    },
+    {
+     "id": "constructUnit",
+     "label": "施工单位",
+     "type": "projectField",
+     "key": "constructUnit",
+     "syncGroup": "project",
+     "value": "",
+     "evidenceId": "projectField:constructUnit"
+    },
+    {
+     "id": "supervisionUnit",
+     "label": "监理单位",
+     "type": "projectField",
+     "key": "supervisionUnit",
+     "syncGroup": "project",
+     "value": "",
+     "evidenceId": "projectField:supervisionUnit"
+    },
+    {
+     "id": "projectManager",
+     "label": "项目经理",
+     "type": "projectField",
+     "key": "projectManager",
+     "syncGroup": "project",
+     "value": "",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "chiefSupervisor",
+     "label": "总监理工程师",
+     "type": "projectField",
+     "key": "chiefSupervisor",
+     "syncGroup": "project",
+     "value": "",
+     "evidenceId": "projectField:chiefSupervisor"
+    },
+    {
+     "id": "permitNo",
+     "label": "施工许可证号",
+     "type": "projectField",
+     "key": "permitNo",
+     "syncGroup": "project",
+     "value": "",
+     "evidenceId": "projectField:permitNo"
+    },
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C1-311",
+     "syncGroup": "form"
+    },
+    {
+     "id": "partName",
+     "label": "部位/检验批",
+     "type": "text",
+     "value": "首层",
+     "syncGroup": "part"
+    },
+    {
+     "id": "recordDate",
+     "label": "日期",
+     "type": "date",
+     "value": "",
+     "syncGroup": "date"
+    },
+    {
+     "id": "inspectionItems",
+     "label": "检查项目/实测内容",
+     "type": "table",
+     "rows": [],
+     "syncGroup": "part"
+    },
+    {
+     "id": "checkResult",
+     "label": "检查情况/验收结论",
+     "type": "select",
+     "options": [
+      "合格",
+      "不合格",
+      "待补充"
+     ],
+     "value": "合格"
+    },
+    {
+     "id": "signature",
+     "label": "签字盖章",
+     "type": "signature",
+     "value": "",
+     "required": true
+    }
+   ],
+   "id": "a36835a6532aea91",
+   "part": {
+    "name": "首层"
+   }
+  }
+ ],
+ "links": [],
+ "ledger": [],
+ "createdAt": "2026-12-26T16:12:25.489143"
+}

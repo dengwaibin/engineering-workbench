@@ -9,6 +9,23 @@
 
 一句话指令 → 自动选技能/指派专家 → 在项目工作区派发执行。
 
+## 🚀 桌面端开源插件（desktop-app）
+
+本仓库同时包含可独立安装的 **「工程管理工作台」桌面端开源插件**：方案编制、方案审核、进度计划、资料编制、方案台账与**共享知识库**。其他同事可直接克隆安装：
+
+```powershell
+git clone https://github.com/dengwaibin/engineering-workbench.git
+cd engineering-workbench\desktop-app
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+- 安装说明：[desktop-app/README.md](desktop-app/README.md)
+- 共享知识库：默认读取本仓库 `desktop-app/shared-kb/` 公共镜像（所有安装者共享同一份知识）；团队可部署 `desktop-app/shared-kb-server/` 后在线发布与同步。
+- 插件清单：[desktop-app/plugin.json](desktop-app/plugin.json)（入口 `server.py`，启动 `start.bat` / `start.sh`）。
+- 本地个人数据（知识库索引、台账、输出文件等）不会上传到仓库。
+
+---
+
 本 bundle 做三件事：
 
 1. **「工程项目管理」专家预设**（preset id：`engineering`）：系统提示词要求智能体先判断专业，

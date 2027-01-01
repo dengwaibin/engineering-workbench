@@ -1,0 +1,12 @@
+services:
+  shared-kb:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8790:8790"
+    environment:
+      SHARED_KB_NAME: "工程管理共享知识库"
+      # 建议设置写入口令；留空允许匿名发布（仅适合内网试用）
+      SHARED_KB_TOKEN: "${SHARED_KB_TOKEN:-change-me}"
+    volumes:
+      - ./shared-kb-data:/data

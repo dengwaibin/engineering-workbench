@@ -1,0 +1,83 @@
+{
+ "id": "fceb7e07d7517752",
+ "projectFields": {
+  "projectName": "端到端实测工程",
+  "projectLocation": "",
+  "region": "广东",
+  "version": "GD-2024",
+  "buildUnit": "测试建设单位",
+  "constructUnit": "测试施工单位",
+  "supervisionUnit": "测试监理单位",
+  "surveyUnit": "",
+  "designUnit": "",
+  "projectManager": "",
+  "chiefSupervisor": "",
+  "generalContractor": "",
+  "structureType": "",
+  "area": "",
+  "startDate": "",
+  "endDate": "",
+  "permitNo": "test-001",
+  "supervisionRegNo": ""
+ },
+ "packId": "GD-2024",
+ "region": "广东",
+ "version": "GD-2024",
+ "locked": true,
+ "structure": [],
+ "parts": [],
+ "forms": [],
+ "links": [],
+ "ledger": [],
+ "createdAt": "2026-12-27T02:48:51.983316",
+ "wbs": [],
+ "segments": [],
+ "rules": {
+  "检验批": [
+   "检验批质量验收记录"
+  ],
+  "隐蔽": [
+   "隐蔽工程验收记录",
+   "隐蔽工程质量验收记录"
+  ],
+  "报验": [
+   "报审、报验表",
+   "报验申请表",
+   "工程报验申请表",
+   "工程材料、构配件、设备报审表"
+  ],
+  "施工记录": [
+   "施工记录",
+   "检查原始记录"
+  ],
+  "材料": [
+   "工程材料、构配件、设备报审表",
+   "材料、构配件进场验收记录",
+   "进场检验"
+  ],
+  "交底": [
+   "技术交底记录"
+  ],
+  "测量": [
+   "测量记录",
+   "定位测量"
+  ],
+  "试验": [
+   "试验报告",
+   "检测报告",
+   "见证取样"
+  ],
+  "划分": [
+   "检验批划分方案",
+   "抽样检验计划方案"
+  ],
+  "竣工": [
+   "竣工报告",
+   "竣工验收",
+   "移交目录"
+  ]
+ },
+ "attachments": {},
+ "catalog": {},
+ "jobs": []
+}

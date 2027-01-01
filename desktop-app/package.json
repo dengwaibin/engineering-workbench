@@ -1,0 +1,13 @@
+{
+  "name": "@dengwaibin/engineering-workbench-desktop",
+  "version": "1.0.0",
+  "description": "工程管理工作台：方案编制、审核、计划、资料与共享知识库（开源插件）",
+  "main": "electron-app/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "python server.py 18766",
+    "build:web": "python build_desktop_html.py",
+    "shared-kb": "python shared_kb_server.py 8790",
+    "build:index": "python shared-kb/build_index.py"
+  }
+}

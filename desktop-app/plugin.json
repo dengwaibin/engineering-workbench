@@ -1,0 +1,25 @@
+{
+  "name": "engineering-workbench-desktop",
+  "displayName": "工程管理工作台",
+  "version": "1.0.0",
+  "type": "open-source-app-plugin",
+  "license": "MIT",
+  "description": "面向建筑工程技术人员的本地方案编制、方案审核、进度计划、资料编制与共享知识库插件。",
+  "entry": "server.py",
+  "defaultPort": 18766,
+  "install": {
+    "windows": "install.ps1",
+    "unix": "install.sh",
+    "launch": {
+      "windows": "start.bat",
+      "unix": "start.sh"
+    }
+  },
+  "sharedKnowledge": {
+    "defaultSource": "github",
+    "githubIndexUrl": "https://raw.githubusercontent.com/dengwaibin/engineering-workbench/main/desktop-app/shared-kb/index.json",
+    "serverScript": "shared_kb_server.py"
+  },
+  "repository": "https://github.com/dengwaibin/engineering-workbench",
+  "homepage": "https://github.com/dengwaibin/engineering-workbench/tree/main/desktop-app"
+}

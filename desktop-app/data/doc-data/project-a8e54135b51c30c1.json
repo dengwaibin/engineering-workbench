@@ -1,0 +1,844 @@
+{
+ "id": "a8e54135b51c30c1",
+ "projectFields": {
+  "projectName": "端到端实测工程",
+  "projectLocation": "广州市",
+  "region": "广东",
+  "version": "GD-2024",
+  "buildUnit": "测试建设单位",
+  "constructUnit": "测试施工单位",
+  "supervisionUnit": "测试监理单位",
+  "surveyUnit": "",
+  "designUnit": "",
+  "projectManager": "",
+  "chiefSupervisor": "",
+  "generalContractor": "",
+  "structureType": "",
+  "area": "",
+  "startDate": "",
+  "endDate": "",
+  "permitNo": "test-001",
+  "supervisionRegNo": ""
+ },
+ "packId": "GD-2024",
+ "region": "广东",
+ "version": "GD-2024",
+ "locked": true,
+ "structure": [],
+ "parts": [],
+ "forms": [
+  {
+   "formCode": "GD-C3-5121",
+   "name": "素土、灰土地基检验批质量验收记录",
+   "officialPage": 513,
+   "pdfPage": 518,
+   "chapter": "第五章 检验批、分项、分部（子分部）施工质量及分户验收用表(C3 类表）",
+   "rawHead": [
+    "513",
+    "二 地基与基础分部工程检验批施工质量验收记录",
+    "素土、灰土地基检验批质量验收记录",
+    "GD-C3-5121□□□"
+   ],
+   "category": "C3",
+   "noForm": false,
+   "paper": "A3",
+   "version": "2024",
+   "region": "GD",
+   "status": "已填",
+   "layout": "horizontal",
+   "cells": [
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C3-5121",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_1",
+     "label": "单位（子单位）工程名称",
+     "type": "projectField",
+     "value": "端到端实测工程",
+     "syncGroup": "project",
+     "key": "projectName",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "f_2",
+     "label": "分部（子分部）工程名称",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_3",
+     "label": "分项工程名称",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_4",
+     "label": "总承包施工单位",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "generalContractor",
+     "evidenceId": "projectField:generalContractor"
+    },
+    {
+     "id": "f_5",
+     "label": "项目负责人",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "projectManager",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "f_6",
+     "label": "检验批容量",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_7",
+     "label": "专业承(分)包单位",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_8",
+     "label": "检验批部位",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_9",
+     "label": "施工、验收依据",
+     "type": "formField",
+     "value": "实测 180kPa，符合设计要求",
+     "syncGroup": "form",
+     "evidenceId": "user"
+    },
+    {
+     "id": "t_1",
+     "label": "验收项目",
+     "type": "table",
+     "headers": [
+      "验收项目",
+      "设计要求及规范规定",
+      "最小/实际抽样数量",
+      "检查记录",
+      "检查结果"
+     ],
+     "rows": [
+      {
+       "section": "主控项目",
+       "no": 1,
+       "name": "地基承载力",
+       "spec": "不小于设计要求",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      },
+      {
+       "section": "主控项目",
+       "no": 2,
+       "name": "配合比",
+       "spec": "设计要求",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      },
+      {
+       "section": "主控项目",
+       "no": 3,
+       "name": "压实系数",
+       "spec": "不小于设计要求",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      },
+      {
+       "section": "一般项目",
+       "no": 1,
+       "name": "石灰粒径（mm）",
+       "spec": "≤5",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      },
+      {
+       "section": "一般项目",
+       "no": 2,
+       "name": "土料有机质含量（%）",
+       "spec": "≤5",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      },
+      {
+       "section": "一般项目",
+       "no": 3,
+       "name": "土颗粒粒径（mm）",
+       "spec": "≤15",
+       "sample": "",
+       "record": "",
+       "result": "",
+       "value": "",
+       "pass": null
+      }
+     ],
+     "syncGroup": "part"
+    },
+    {
+     "id": "sig_1",
+     "label": "质量员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_2",
+     "label": "施工员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_3",
+     "label": "专业监理工程师",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_4",
+     "label": "施工单位项目负责人",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "layoutMeta",
+     "label": "解析来源",
+     "type": "meta",
+     "value": "official-standard-text",
+     "hidden": true
+    }
+   ],
+   "id": "9fb7b8a6f64eb63b",
+   "part": {
+    "name": ""
+   },
+   "linkRole": "主表",
+   "process": ""
+  },
+  {
+   "formCode": "GD-C2-4111",
+   "name": "隐蔽工程验收记录",
+   "officialPage": 118,
+   "pdfPage": 123,
+   "chapter": "第四章 施工过程记录（C2 类表）",
+   "rawHead": [
+    "118",
+    "第一节 建筑工程施工记录通用表",
+    "一 综合类施工记录通用表",
+    "隐蔽工程验收记录"
+   ],
+   "category": "C2",
+   "noForm": false,
+   "paper": "A3",
+   "version": "2024",
+   "region": "GD",
+   "status": "已建",
+   "layout": "horizontal",
+   "cells": [
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C2-4111",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_1",
+     "label": "单位(子单位)工程名称",
+     "type": "projectField",
+     "value": "端到端实测工程",
+     "syncGroup": "project",
+     "key": "projectName",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "f_2",
+     "label": "总承包施工单位",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "generalContractor",
+     "evidenceId": "projectField:generalContractor"
+    },
+    {
+     "id": "f_3",
+     "label": "专业承(分)包单位",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_4",
+     "label": "分部/子分部/分项",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_5",
+     "label": "隐蔽部位",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_6",
+     "label": "验 收 时 间",
+     "type": "formField",
+     "value": "年月日至年月日",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_7",
+     "label": "建设单位",
+     "type": "projectField",
+     "value": "测试建设单位",
+     "syncGroup": "project",
+     "key": "buildUnit",
+     "evidenceId": "projectField:buildUnit"
+    },
+    {
+     "id": "f_8",
+     "label": "项目负责人",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "projectManager",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "t_1",
+     "label": "隐蔽工程内容 / 质量要求 / 施工单位自检记录 / 监理（建设）单位验收意见",
+     "type": "table",
+     "headers": [
+      "隐蔽工程内容",
+      "质量要求",
+      "施工单位自检记录",
+      "监理（建设）单位验收意见"
+     ],
+     "rows": [],
+     "syncGroup": "part"
+    },
+    {
+     "id": "sig_1",
+     "label": "质量员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_2",
+     "label": "施工员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_3",
+     "label": "施工班组长",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_4",
+     "label": "专业监理工程师",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_5",
+     "label": "建设单位项目负责人",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "layoutMeta",
+     "label": "解析来源",
+     "type": "meta",
+     "value": "official-standard-text",
+     "hidden": true
+    }
+   ],
+   "id": "56a260c114c2dfe9",
+   "part": {
+    "name": ""
+   },
+   "linkRole": "关联表",
+   "process": ""
+  },
+  {
+   "formCode": "GD-C2-4115",
+   "name": "____________施工记录表（通用表）",
+   "officialPage": 122,
+   "pdfPage": 127,
+   "chapter": "第四章 施工过程记录（C2 类表）",
+   "rawHead": [
+    "122",
+    "____________施工记录表（通用表）",
+    "GD-C2-4115□□□",
+    "单位（子单位）"
+   ],
+   "category": "C2",
+   "noForm": false,
+   "paper": "A3",
+   "version": "2024",
+   "region": "GD",
+   "status": "已建",
+   "layout": "horizontal",
+   "cells": [
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C2-4115",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_1",
+     "label": "工程名称",
+     "type": "projectField",
+     "value": "端到端实测工程",
+     "syncGroup": "project",
+     "key": "projectName",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "f_2",
+     "label": "总承包施工单位",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "generalContractor",
+     "evidenceId": "projectField:generalContractor"
+    },
+    {
+     "id": "f_3",
+     "label": "专业承(分)包单位",
+     "type": "formField",
+     "value": "日期",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_4",
+     "label": "分部/子分部/分项",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_5",
+     "label": "建设单位",
+     "type": "projectField",
+     "value": "测试建设单位",
+     "syncGroup": "project",
+     "key": "buildUnit",
+     "evidenceId": "projectField:buildUnit"
+    },
+    {
+     "id": "f_6",
+     "label": "项目负责人",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "projectManager",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "sig_1",
+     "label": "质量员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_2",
+     "label": "施工员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_3",
+     "label": "施工班组长",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_4",
+     "label": "专业监理工程师",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_5",
+     "label": "建设单位项目负责人",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "layoutMeta",
+     "label": "解析来源",
+     "type": "meta",
+     "value": "official-standard-text",
+     "hidden": true
+    }
+   ],
+   "id": "54cec3d0462e2361",
+   "part": {
+    "name": ""
+   },
+   "linkRole": "关联表",
+   "process": ""
+  },
+  {
+   "formCode": "GD-C1-347",
+   "name": "工程材料、构配件、设备报审表",
+   "officialPage": 116,
+   "pdfPage": 121,
+   "chapter": "第三章 施工管理和技术文件资料用表(C1类表)",
+   "rawHead": [
+    "116",
+    "工程材料、构配件、设备报审表",
+    "GD-C1-347□□□",
+    "单位(子单位)工程名称"
+   ],
+   "category": "C1",
+   "noForm": false,
+   "paper": "A3",
+   "version": "2024",
+   "region": "GD",
+   "status": "已建",
+   "layout": "portrait",
+   "cells": [
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C1-347",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_1",
+     "label": "单位(子单位)工程名称",
+     "type": "projectField",
+     "value": "端到端实测工程",
+     "syncGroup": "project",
+     "key": "projectName",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "f_2",
+     "label": "项目负责人",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "projectManager",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "f_3",
+     "label": "施工单位",
+     "type": "projectField",
+     "value": "测试施工单位",
+     "syncGroup": "project",
+     "key": "constructUnit",
+     "evidenceId": "projectField:constructUnit"
+    },
+    {
+     "id": "t_1",
+     "label": "表内栏目",
+     "type": "table",
+     "headers": [
+      "序号",
+      "项目/内容",
+      "填写值",
+      "检查结果"
+     ],
+     "rows": [
+      {
+       "no": 2,
+       "name": "出厂质量证明文件",
+       "spec": "",
+       "value": "",
+       "record": "",
+       "result": "",
+       "pass": null
+      }
+     ],
+     "syncGroup": "part"
+    },
+    {
+     "id": "sig_1",
+     "label": "项目负责人",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_2",
+     "label": "专业监理工程师",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "note_1",
+     "label": "填表说明",
+     "type": "note",
+     "value": "附件:1.数量清单(包括名称、来源和产地、用途、规格)。"
+    },
+    {
+     "id": "layoutMeta",
+     "label": "解析来源",
+     "type": "meta",
+     "value": "official-standard-text",
+     "hidden": true
+    }
+   ],
+   "id": "1f39f9550972b4c6",
+   "part": {
+    "name": ""
+   },
+   "linkRole": "关联表",
+   "process": ""
+  },
+  {
+   "formCode": "GD-C1-3210",
+   "name": "_____________分项工程施工技术交底记录",
+   "officialPage": 98,
+   "pdfPage": 103,
+   "chapter": "第三章 施工管理和技术文件资料用表(C1类表)",
+   "rawHead": [
+    "98",
+    "_____________分项工程施工技术交底记录",
+    "GD-C1-3210□□□",
+    "单位(子单位)工程名称"
+   ],
+   "category": "C1",
+   "noForm": false,
+   "paper": "A4",
+   "version": "2024",
+   "region": "GD",
+   "status": "已建",
+   "layout": "portrait",
+   "cells": [
+    {
+     "id": "formCode",
+     "label": "表号",
+     "type": "code",
+     "value": "GD-C1-3210",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_1",
+     "label": "单位(子单位)工程名称",
+     "type": "projectField",
+     "value": "端到端实测工程",
+     "syncGroup": "project",
+     "key": "projectName",
+     "evidenceId": "projectField:projectName"
+    },
+    {
+     "id": "f_2",
+     "label": "总承包施工单位",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "generalContractor",
+     "evidenceId": "projectField:generalContractor"
+    },
+    {
+     "id": "f_3",
+     "label": "项目负责人",
+     "type": "projectField",
+     "value": "",
+     "syncGroup": "project",
+     "key": "projectManager",
+     "evidenceId": "projectField:projectManager"
+    },
+    {
+     "id": "f_4",
+     "label": "专业承(分)包单位",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "f_5",
+     "label": "施工、验收依据",
+     "type": "formField",
+     "value": "",
+     "syncGroup": "form"
+    },
+    {
+     "id": "t_1",
+     "label": "表内栏目",
+     "type": "table",
+     "headers": [
+      "序号",
+      "项目/内容",
+      "填写值",
+      "检查结果"
+     ],
+     "rows": [
+      {
+       "no": 1,
+       "name": "审批人单位: □总承包/□分包 交底人单位: □总承包/□分包 接受人单位: □总承包/□分包",
+       "spec": "",
+       "value": "",
+       "record": "",
+       "result": "",
+       "pass": null
+      }
+     ],
+     "syncGroup": "part"
+    },
+    {
+     "id": "sig_1",
+     "label": "质量员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_2",
+     "label": "施工员",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_3",
+     "label": "施工班组长",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "sig_4",
+     "label": "施工单位项目负责人",
+     "type": "signature",
+     "value": "",
+     "required": true
+    },
+    {
+     "id": "para_1",
+     "label": "正文条款",
+     "type": "paragraph",
+     "value": "审批人单位: □总承包/□分包 交底人单位: □总承包/□分包 接受人单位: □总承包/□分包"
+    },
+    {
+     "id": "para_2",
+     "label": "正文条款",
+     "type": "paragraph",
+     "value": "审批人（项目技术负责人） 交底人（施工员或质量员） 接受人(施工班组长及班组人员)"
+    },
+    {
+     "id": "layoutMeta",
+     "label": "解析来源",
+     "type": "meta",
+     "value": "official-standard-text",
+     "hidden": true
+    }
+   ],
+   "id": "a924f86b1c3cde7f",
+   "part": {
+    "name": ""
+   },
+   "linkRole": "关联表",
+   "process": ""
+  }
+ ],
+ "links": [],
+ "ledger": [],
+ "createdAt": "2026-12-27T02:50:05.690923",
+ "wbs": [],
+ "segments": [],
+ "rules": {
+  "检验批": [
+   "检验批质量验收记录"
+  ],
+  "隐蔽": [
+   "隐蔽工程验收记录",
+   "隐蔽工程质量验收记录"
+  ],
+  "报验": [
+   "报审、报验表",
+   "报验申请表",
+   "工程报验申请表",
+   "工程材料、构配件、设备报审表"
+  ],
+  "施工记录": [
+   "施工记录",
+   "检查原始记录"
+  ],
+  "材料": [
+   "工程材料、构配件、设备报审表",
+   "材料、构配件进场验收记录",
+   "进场检验"
+  ],
+  "交底": [
+   "技术交底记录"
+  ],
+  "测量": [
+   "测量记录",
+   "定位测量"
+  ],
+  "试验": [
+   "试验报告",
+   "检测报告",
+   "见证取样"
+  ],
+  "划分": [
+   "检验批划分方案",
+   "抽样检验计划方案"
+  ],
+  "竣工": [
+   "竣工报告",
+   "竣工验收",
+   "移交目录"
+  ]
+ },
+ "attachments": {},
+ "catalog": {},
+ "jobs": []
+}
