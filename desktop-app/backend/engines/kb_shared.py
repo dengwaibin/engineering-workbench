@@ -180,8 +180,14 @@ def _http_text(url, timeout=8):
             raise first
 
 
+_INDEX_MEM = {'url': '', 'at': 0.0, 'data': None}
+
+
 def _github_index(cfg, use_cache=True):
     url = (cfg.get('githubIndexUrl') or DEFAULT_GITHUB_INDEX).strip()
+    if use_cache and _INDEX_MEM['data'] is not None and _INDEX_MEM['url'] == url \
+            and time.time() - _INDEX_MEM['at'] < 60:
+        return _INDEX_MEM['data'], False, ''
     cache = os.path.join(_cache_dir(), 'index.json')
     try:
         data = _http_json(url, timeout=8)
@@ -191,6 +197,7 @@ def _github_index(cfg, use_cache=True):
                     json.dump(data, f, ensure_ascii=False)
             except Exception:
                 pass
+            _INDEX_MEM.update({'url': url, 'at': time.time(), 'data': data})
             return data, False, ''
         return {'docs': []}, True, '共享索引格式不正确'
     except Exception as e:
